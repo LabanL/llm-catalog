@@ -165,6 +165,8 @@
   .v-iflytek  { background: rgba(163,230,53,.15); color: #a3e635; }
   .v-stepfun  { background: rgba(139,92,246,.15); color: #a78bfa; }
   .v-agnes    { background: rgba(236,72,153,.15); color: #f472b6; }
+  .v-mistral  { background: rgba(249,115,22,.15); color: #fdba74; }
+  .v-baidu    { background: rgba(96,165,250,.15); color: #93c5fd; }
 
   .multi-badge {
     display: inline-block;
@@ -307,8 +309,8 @@
 
 <div class="header">
   <h1><span class="emoji">🤖</span> <span class="title-text">2026 大模型 API 清单</span></h1>
-  <p>覆盖 18 家厂商 · 60 款主流模型 · 价格 / 上下文 / 参数量全维度对比</p>
-  <div class="update">数据更新于 2026 年 10 月 · 价格均为每百万 Token · 人民币（¥）/ 美元（$）</div>
+  <p>覆盖 20 家厂商 · 68 款主流模型 · 价格 / 上下文 / 参数量全维度对比</p>
+  <div class="update">数据更新于 2026 年 11 月 · 价格均为每百万 Token · 人民币（¥）/ 美元（$）</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link active">🤖 文本模型</a>
     <a href="media.html" class="nav-link">🎬 音视频模型</a>
@@ -319,7 +321,7 @@
 <div class="stats" id="stats">
   <div class="stat-card"><div class="num" id="count">0</div><div class="label">模型总数</div></div>
   <div class="stat-card"><div class="num" id="cheapest">—</div><div class="label">最低输入价</div></div>
-  <div class="stat-card"><div class="num" id="vendors">18</div><div class="label">厂商数量</div></div>
+  <div class="stat-card"><div class="num" id="vendors">20</div><div class="label">厂商数量</div></div>
   <div class="stat-card"><div class="num" id="maxctx">—</div><div class="label">最大上下文</div></div>
 </div>
 
@@ -371,24 +373,14 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：Artificial Analysis · 各厂商官方定价页面 · 价格可能随时调整，以官网为准</li>
-    <li>评分依据：Artificial Analysis Intelligence Index <strong>v4.3.2</strong>（2026-10-12 快照），取各模型最高推理强度档（max / high / xhigh）分数</li>
-    <li>v4.3.2 由 10 项评测合成：AA-Briefcase v1.1、GDPval-AA v2.1、AutomationBench-AA、Terminal-Bench v4.0、SciCode、HLE、GDP.pdf、CritPt、AA-Omniscience、AA-LCR v1.1</li>
-    <li>近期补分（v4.3.2 快照更新）：Claude Sonnet 5.5 <strong>56</strong>（10/12 起位列第 2，仅次于 Opus 5.5）、GPT-6.1 Sol <strong>52</strong>、Gemini 4 Argon <strong>53</strong>（10/13 全球开放后 AA 收录，追平 GPT-6 Astra 与 Claude Fable 5.1）</li>
-    <li>评分列留空（AA v4.3.2 未收录或暂无公开分数）：MiMo V2.6 Flash、豆包 Seed 系列、商汤 SenseNova 系列、Spark X2 系列（X2 / X2 Flash / X2.5）、LongCat-2.5-Preview（9/25 上线，暂无公开评测）、Hy4 preview、Kimi K2.8 Preview、阶跃 Step 3.5 Flash、Agnes 系列、Claude Haiku 5.5（10/7 已被 AA 收录评测，暂未见公开分数）、Claude Mythos 5.1（受限访问模型，AA 未评测）</li>
-    <li>GPT-6.1 Sol（9/29 DevDay 发布，`gpt-6.1-sol`）为 GPT-6 Sol 的升级版，定价 $2 / $0.1 缓存 / $10（缓存写入 $2.5），约为 GPT-6 Astra 的五分之一；官方未单独披露上下文，表中沿用 GPT-6 Sol 档位（1M 输入 / 64K 输出），10/12 起 Codex 与 ChatGPT Work 内默认上下文由 272K 提升至 500K（可手动开至 1M），订阅用量不加收长上下文费、API 仍按标准价表计费；另于 10/8 上线 Ultrafast 服务档（Responses API `service_tier: "ultrafast"`，按标准价 6 倍计费：输入 $12 / 输出 $60，最高 8 倍于 Sol Standard 的生成速度）；GPT-6 Sol 仍可调用（`gpt-6-sol`），已退出 ChatGPT 默认推荐，官方建议 2027 Q1 前评估迁移</li>
-    <li>GPT-6 系列（Luna / Sol）自 10/8 起向全部 ChatGPT 免费与 Go 用户推送（GPT-6 Luna 替换 GPT-5.6 Luna，Plus / Pro 使用 GPT-6 Sol），GPT-5.5 于 10/14 从 ChatGPT 下线；以上为消费端变化，API 定价不变</li>
-    <li>Claude Haiku 5.5（10/7 发布，`claude-haiku-5-5`）按 prompt 长度分两档计价：≤100K token 输入 $0.10 / 输出 $0.50 / 缓存读取 $0.01，&gt;100K token 输入 $0.50 / 输出 $2.50 / 缓存读取 $0.05（缓存写入 $0.125 / $0.625），官方称典型负载平均成本较上代降约 75%（短上下文 API 价较 Haiku 4.5 降约 90%）；官方 API 文档口径：上下文 1M、最大输出 128K（较 Haiku 4.5 的 200K / 8K 显著提升），首次支持 Adaptive Thinking 与五档推理强度（Low–Max，默认 Medium）</li>
-    <li>Claude Sonnet 5.5 缓存读取 10/7 起减半至 $0.10（输入 $2 / 输出 $10 不变），上下文 1M、最大输出 128K；AA 智能指数 56（10/12 快照，位列第 2）</li>
-    <li>已核查但<strong>暂不收录</strong>（截至 10/16 未官宣或无公开 API 定价）：Claude Fable 5.5（10/13 现身 Azure 美东二区模型目录且标注 GenerallyAvailable，社区读出 1M 上下文 / $10 / $50，但疑与 Fable 5.1 配置重复，Anthropic 官方未公告）、OpenAI GPT-6.1 Astra（内部代号 `gpt-6.1-astra` 泄露，未官宣）、Google Gemini 4 Argon-Flash（官方确认在研，规格与时间未公布）、Kimi K3.1（野村称 10 月中旬前发布，重点提升 Agent 长程任务，截至 10/16 仍未官宣；Kimi K4 规划 5–6 万亿参数）、MiniMax M3.1-Flash-Preview（仍仅 MiniMax Code，未开放公开 API）、xAI Grok 4.8（9/14 宣布完成训练、已现身 Cursor，未正式发布）、商汤 SenseNova U1 Pro（多模态基座，非文本 API）、智谱 GLM-5.4/5.5（10/8 唐杰披露万亿参数研发规划，未发布）</li>
-    <li>Gemini 4 Argon（9/30 发布）为 Gemini 4 旗舰，最大输出由 64K 提升至 1M（官方主打的“百万 token”指输出上限，输入窗口未单独披露，表中按 1M 计）；10/13（美东）起结束 Fairwind 受控开放、全球上线：开发者经 Gemini API / AI Studio 付费调用，Pro 与 Ultra 订阅用户同步推送；尝鲜期定价 $2 / $0.1 缓存 / $10 有效至 2026-11-30，之后恢复标准价 $4 / $20；AA 智能指数 53（追平 GPT-6 Astra 与 Claude Fable 5.1，幻觉率约 15%）；Google 已确认在研低成本 Argon-Flash，尚未发布</li>
-    <li>MiMo V2.6 Pro AA 智能指数 46（官方公布，当前最强开源模型，超过 Kimi K3 与 Qwen3.8 Max）；MiMo V2.6 系列（9/22 发布并开源）API 价格与前代持平，Pro 另有 UltraSpeed 高速档（最高 20 倍推理速度）</li>
-    <li>Grok 4.7（9/21 发布）定价 $2 输入 / $0.5 缓存 / $6 输出，另提供输出速度两倍、价格两倍的高速变体；单次输入超 200K token 时整次请求切换长上下文费率</li>
-    <li>Doubao Seed 2.1 Pro 更新至 0915 版本（`doubao-seed-2-1-pro-260915`），输入上下文由 256K 提升至 1M，图像 / 视频推理 token 消耗较上一代降低 30% 以上；定价维持 ¥6 / ¥1.2 缓存 / ¥30</li>
-    <li>GPT-6 Astra 为标准档价格，单次输入超过 272K token 后进入长上下文档（输入 / 缓存 ×2、输出 ×1.5）</li>
-    <li>Meta：新增 <strong>Muse Wonder</strong>（10/12 发布，Meta Superintelligence Labs 首个前沿级系列，主打 Agentic 个人 / 职业任务，支持跨数天至数月的“主动记忆”，1M 上下文且长上下文不加价；API $4 / $0.2 缓存 / $20，经 Meta Model API 与 Muse Code 预览可用，AA 智能指数 52 与 GPT-6.1 Sol 持平）；更强的 <strong>Muse Wonder Full</strong>（AA 56、内部 PSI 59.1）仅随 Muse Code 订阅（$50 / $200 每月）提供、未开放 API，暂不收录</li>
-    <li>DeepSeek 采用峰谷计价，表中为高峰价，空闲时段按高峰价的 50% 计费；高峰时段为北京时间周一至周五（不含法定节假日）9:00–12:00、14:00–18:00，其余时段均为空闲时段</li>
-    <li>DeepSeek 命名说明：官方 API 模型 ID 为 <code>deepseek-flash</code>（即 DeepSeek-V4.1-Flash，9/10 发布并同步生效新价，第三方平台常标注为“DeepSeek V4.1 Flash”）；已下线的旧名 <code>deepseek-v4-flash</code> / <code>deepseek-v4-flash-vision-exp</code> 仍可调用，但实际由 V4.1 Flash 提供服务并按 Flash 价格计费；<code>deepseek-v4-pro</code>（V4-Pro-0813）现恢复独立计费，高峰价 ¥9 / ¥0.3 缓存 / ¥27，并发 500，不支持图像输入</li>
+    <li>数据来源：Artificial Analysis · 各厂商官方定价页面（核查截至 2026-11-14），价格可能随时调整，以官网为准</li>
+    <li>评分：Artificial Analysis Intelligence Index <strong>v5.0.1</strong>（11/14 快照，9 项评测、知识工作 / 编程 / 科学 / 通用各占 25%），取各模型最高推理强度档；与旧版 v4.3.2 分数不可直接比较；颜色分档 ≥50 绿 · 40–49 紫 · 30–39 橙 · &lt;30 灰</li>
+    <li>评分留空：AA v5.0.1 未收录或未在最高推理档重测（如 Kimi K3 仅测 low 档）；Mythos 系列为受限访问模型，AA 未评测；Qwen3.8 Flash 分数取自其开源权重版 Qwen3.8-Flash-Next</li>
+    <li>限时价（表中为当前实付价）：Gemini 4 Carbon / Argon 尝鲜价、GPT-5.6 Sol 促销价均至 11/30，之后 Gemini 恢复 $4 / $20；ERNIE 5.5 Flash 5 折至 11/30（原价 ¥2 / ¥0.2 / ¥8）；Hy4 5 折至 12/31（原价 ¥6 / ¥0.3 / ¥18）；Spark X2.6 限时 6 折（原价 ¥1.5 / ¥6）；LongCat-2.5 为限时价</li>
+    <li>分档计价：DeepSeek、ERNIE 表中为高峰价，空闲时段半价（DeepSeek 高峰为工作日 9:00–12:00、14:00–18:00，ERNIE 高峰为 8:00–22:00）；OpenAI 单次输入超 272K 时整次请求输入 ×2、输出 ×1.5；Grok 4.7、Muse Ember 单次输入超 200K 切换长上下文费率；Claude Haiku 5.5 按 ≤100K / &gt;100K 两档计价</li>
+    <li>高速档另计：Claude Fable / Mythos 5.2 Fast 模式 $16 / $80；GPT-6.1 Sol Ultrafast 为标准价 6 倍；Kimi K3.1 Pro 高速版 ¥26 / ¥136；Grok 4.7 高速变体价格翻倍；MiMo V2.6 Pro 另有 UltraSpeed 档</li>
+    <li>规格说明：Gemini 4 系列输入与输出共享 1M 统一窗口，单次同步输出 64K，long decode 可至约 1M；Claude Mythos 5.1 / 5.2 仅向通过 Anthropic 验证计划的组织开放；SenseNova 6.8 Flash 暂无官方按量价（经 Token Plan 公测提供）；<code>deepseek-flash</code> 即 DeepSeek-V4.1-Flash-1017</li>
+    <li>暂不收录：Qwen4-Max-Preview（仅 Token Plan 订阅，11/25 下线）、Grok 4.8（未正式发布，无 API）、Muse Wonder Full（仅 Muse Code 订阅）、GLM-5.5（未发布）</li>
   </ul>
 </div>
 
@@ -400,14 +392,14 @@ const models = [
     params: "1.02T MoE (42B active)", maxInput: "1M", maxOutput: "16K",
     inputPrice: "¥3", cachePrice: "¥0.025", outputPrice: "¥6",
     site: "https://mimo.mi.com", tag: "cn,flagship",
-    multimodal: ["text","image","audio","video"], score: 46
+    multimodal: ["text","image","audio","video"], score: 30
   },
   {
     vendor: "小米", vendorClass: "v-xiaomi", model: "MiMo V2.6 Flash",
     params: "309B MoE (15B active)", maxInput: "1M", maxOutput: "16K",
     inputPrice: "¥1", cachePrice: "¥0.02", outputPrice: "¥2",
     site: "https://mimo.mi.com", tag: "cn,cheap",
-    multimodal: ["text","image","audio","video"], score: null
+    multimodal: ["text","image","audio","video"], score: 27
   },
   // ── DeepSeek ──
   {
@@ -415,14 +407,14 @@ const models = [
     params: "552B MoE (输入 8B / 输出 16B 激活)", maxInput: "1M", maxOutput: "384K",
     inputPrice: "¥2", cachePrice: "¥0.04", outputPrice: "¥8",
     site: "https://platform.deepseek.com", tag: "cn,flagship,cheap",
-    multimodal: ["text","image"], score: 45
+    multimodal: ["text","image"], score: 33
   },
   {
     vendor: "DeepSeek", vendorClass: "v-deepseek", model: "DeepSeek 4 Pro",
     params: "—", maxInput: "1M", maxOutput: "384K",
     inputPrice: "¥9", cachePrice: "¥0.3", outputPrice: "¥27",
     site: "https://platform.deepseek.com", tag: "cn,flagship",
-    multimodal: ["text"], score: 36
+    multimodal: ["text"], score: 23
   },
   // ── xAI ──
   {
@@ -430,14 +422,14 @@ const models = [
     params: "2.1T", maxInput: "500K", maxOutput: "—",
     inputPrice: "$2.00", cachePrice: "$0.50", outputPrice: "$6.00",
     site: "https://x.ai", tag: "intl,flagship",
-    multimodal: ["text"], score: 46
+    multimodal: ["text"], score: 35
   },
   {
     vendor: "xAI", vendorClass: "v-xai", model: "Grok 4.6",
     params: "—", maxInput: "500K", maxOutput: "—",
     inputPrice: "$2.00", cachePrice: "—", outputPrice: "$6.00",
     site: "https://x.ai", tag: "intl,flagship",
-    multimodal: ["text"], score: 45
+    multimodal: ["text"], score: null
   },
   // ── 美团 ──
   {
@@ -445,13 +437,13 @@ const models = [
     params: "1.6T MoE (48B active)", maxInput: "1M", maxOutput: "16K",
     inputPrice: "¥2.00", cachePrice: "¥0.04", outputPrice: "¥8.00",
     site: "https://github.com/meituan-longcat", tag: "cn",
-    multimodal: ["text"], score: 20
+    multimodal: ["text"], score: null
   },
   {
-    vendor: "美团", vendorClass: "v-meituan", model: "LongCat-2.5-Preview",
-    params: "1.6T MoE (48B active)", maxInput: "1M", maxOutput: "128K",
-    inputPrice: "$0.30", cachePrice: "$0.015", outputPrice: "$1.20",
-    site: "https://longcat.ai", tag: "cn,flagship",
+    vendor: "美团", vendorClass: "v-meituan", model: "LongCat-2.5",
+    params: "1.6T MoE (48B active)", maxInput: "1M", maxOutput: "256K",
+    inputPrice: "¥2", cachePrice: "¥0.04", outputPrice: "¥8",
+    site: "https://longcat.chat/platform", tag: "cn,flagship",
     multimodal: ["text","image"], score: null
   },
 
@@ -491,28 +483,28 @@ const models = [
     params: "125B MoE (6B active) · Qwen4 架构预览", maxInput: "992K", maxOutput: "128K",
     inputPrice: "¥0.8", cachePrice: "¥0.1", outputPrice: "¥2.7",
     site: "https://bailian.console.aliyun.com", tag: "cn,cheap",
-    multimodal: ["text","image","video"], score: 40
+    multimodal: ["text","image","video"], score: 29
   },
   {
     vendor: "阿里 (通义)", vendorClass: "v-qwen", model: "Qwen3.7 Plus",
     params: "—", maxInput: "1M", maxOutput: "16K",
     inputPrice: "¥2", cachePrice: "—", outputPrice: "¥8",
     site: "https://bailian.console.aliyun.com", tag: "cn",
-    multimodal: ["text","image","video"], score: 26
+    multimodal: ["text","image","video"], score: null
   },
   {
     vendor: "阿里 (通义)", vendorClass: "v-qwen", model: "Qwen3.7 Max",
     params: "—", maxInput: "1M", maxOutput: "16K",
     inputPrice: "¥12", cachePrice: "—", outputPrice: "¥36",
     site: "https://bailian.console.aliyun.com", tag: "cn,flagship",
-    multimodal: ["text"], score: 29
+    multimodal: ["text"], score: null
   },
   {
     vendor: "阿里 (通义)", vendorClass: "v-qwen", model: "Qwen3.8 Max",
     params: "2.4T MoE", maxInput: "1M", maxOutput: "16K",
     inputPrice: "¥12", cachePrice: "¥1.5", outputPrice: "¥36",
     site: "https://bailian.console.aliyun.com", tag: "cn,flagship",
-    multimodal: ["text","image","video"], score: 40
+    multimodal: ["text","image","video"], score: 34
   },
   // ── 智谱 GLM ──
   {
@@ -520,36 +512,36 @@ const models = [
     params: "753B", maxInput: "1M", maxOutput: "128K",
     inputPrice: "¥8", cachePrice: "¥2", outputPrice: "¥28",
     site: "https://open.bigmodel.cn", tag: "cn,flagship",
-    multimodal: ["text"], score: 45
+    multimodal: ["text"], score: 32
   },
   {
     vendor: "智谱 AI", vendorClass: "v-glm", model: "GLM-5.3-Flash",
     params: "320B MoE (18B active)", maxInput: "1M", maxOutput: "128K",
     inputPrice: "¥0.8", cachePrice: "¥0.23", outputPrice: "¥2.8",
     site: "https://open.bigmodel.cn", tag: "cn",
-    multimodal: ["text","image","video"], score: 42
+    multimodal: ["text","image","video"], score: 28
   },
   {
     vendor: "智谱 AI", vendorClass: "v-glm", model: "GLM-5.2",
     params: "~744B MoE", maxInput: "1M", maxOutput: "16K",
     inputPrice: "$2.5", cachePrice: "$0.5", outputPrice: "$10",
     site: "https://z.ai", tag: "cn,flagship",
-    multimodal: ["text"], score: 34
+    multimodal: ["text"], score: null
   },
   // ── 腾讯混元 ──
   {
-    vendor: "腾讯混元", vendorClass: "v-tencent", model: "Hy4 preview",
+    vendor: "腾讯混元", vendorClass: "v-tencent", model: "Hy4",
     params: "770B MoE (49B active)", maxInput: "1M", maxOutput: "—",
-    inputPrice: "¥6", cachePrice: "¥0.3", outputPrice: "¥18",
+    inputPrice: "¥3", cachePrice: "¥0.15", outputPrice: "¥9",
     site: "https://hunyuan.tencent.com", tag: "cn,flagship",
-    multimodal: ["text"], score: null
+    multimodal: ["text","image"], score: 35
   },
   {
     vendor: "腾讯混元", vendorClass: "v-tencent", model: "Hy3",
     params: "295B MoE (21B active)", maxInput: "192K", maxOutput: "128K",
     inputPrice: "¥1", cachePrice: "¥0.25", outputPrice: "¥4",
     site: "https://hunyuan.tencent.com", tag: "cn,cheap",
-    multimodal: ["text"], score: 26
+    multimodal: ["text"], score: null
   },
   // ── MiniMax ──
   {
@@ -557,23 +549,30 @@ const models = [
     params: "428B MoE (23B active)", maxInput: "1M", maxOutput: "524K",
     inputPrice: "¥1", cachePrice: "¥0.1", outputPrice: "¥4",
     site: "https://platform.minimaxi.com", tag: "cn,flagship,cheap",
-    multimodal: ["text","image","video"], score: 43
+    multimodal: ["text","image","video"], score: 29
   },
   {
     vendor: "MiniMax", vendorClass: "v-minimax", model: "MiniMax M3",
     params: "—", maxInput: "1M", maxOutput: "16K",
     inputPrice: "¥2.1", cachePrice: "¥0.42", outputPrice: "¥8.4",
     site: "https://platform.minimaxi.com", tag: "cn",
-    multimodal: ["text","image","video"], score: 30
+    multimodal: ["text","image","video"], score: 19
   },
   {
     vendor: "MiniMax", vendorClass: "v-minimax", model: "MiniMax M2.7",
     params: "—", maxInput: "192K", maxOutput: "16K",
     inputPrice: "¥2.1", cachePrice: "¥0.42", outputPrice: "¥8.4",
     site: "https://platform.minimaxi.com", tag: "cn",
-    multimodal: ["text","image","video"], score: 23
+    multimodal: ["text","image","video"], score: null
   },
   // ── 商汤 SenseNova ──
+  {
+    vendor: "商汤 SenseNova", vendorClass: "v-sensenova", model: "SenseNova 6.8 Flash",
+    params: "—", maxInput: "1M", maxOutput: "128K",
+    inputPrice: "—", cachePrice: "—", outputPrice: "—",
+    site: "https://platform.sensenova.cn/docs", tag: "cn,flagship",
+    multimodal: ["text","image"], score: null
+  },
   {
     vendor: "商汤 SenseNova", vendorClass: "v-sensenova", model: "SenseNova 6.8 Flash-Lite",
     params: "—", maxInput: "256K", maxOutput: "16K",
@@ -624,20 +623,28 @@ const models = [
     site: "https://maas.xfyun.cn", tag: "cn,flagship",
     multimodal: ["text"], score: null
   },
+  // ── 百度文心 ──
+  {
+    vendor: "百度文心", vendorClass: "v-baidu", model: "ERNIE 5.5 Flash Preview",
+    params: "280B MoE (14B active)", maxInput: "1M", maxOutput: "64K",
+    inputPrice: "¥1", cachePrice: "¥0.1", outputPrice: "¥4",
+    site: "https://cloud.baidu.com/product/qianfan.html", tag: "cn,cheap",
+    multimodal: ["text"], score: null
+  },
   // ── Kimi ──
   {
     vendor: "月之暗面", vendorClass: "v-kimi", model: "Kimi K3.1 Pro",
     params: "2.8T MoE (104B active)", maxInput: "1M", maxOutput: "—",
     inputPrice: "¥13", cachePrice: "¥1.3", outputPrice: "¥68",
     site: "https://platform.moonshot.cn", tag: "cn,flagship",
-    multimodal: ["text","image"], score: 55
+    multimodal: ["text","image"], score: 46
   },
   {
     vendor: "月之暗面", vendorClass: "v-kimi", model: "Kimi K3",
     params: "2.8T MoE", maxInput: "1M", maxOutput: "16K",
     inputPrice: "¥20", cachePrice: "¥2", outputPrice: "¥100",
     site: "https://platform.moonshot.cn", tag: "cn,flagship",
-    multimodal: ["text","image"], score: 44
+    multimodal: ["text","image"], score: null
   },
   {
     vendor: "月之暗面", vendorClass: "v-kimi", model: "Kimi K2.8 Preview",
@@ -648,11 +655,25 @@ const models = [
   },
   // ── Claude ──
   {
+    vendor: "Anthropic", vendorClass: "v-anthropic", model: "Claude Fable 5.2",
+    params: "Mythos-class", maxInput: "1M", maxOutput: "128K",
+    inputPrice: "$8", cachePrice: "$0.2", outputPrice: "$40",
+    site: "https://platform.claude.com", tag: "intl,flagship",
+    multimodal: ["text","image"], score: 65
+  },
+  {
+    vendor: "Anthropic", vendorClass: "v-anthropic", model: "Claude Mythos 5.2",
+    params: "Mythos-class（需验证访问）", maxInput: "1M", maxOutput: "128K",
+    inputPrice: "$8", cachePrice: "$0.2", outputPrice: "$40",
+    site: "https://platform.claude.com", tag: "intl,flagship",
+    multimodal: ["text","image"], score: null
+  },
+  {
     vendor: "Anthropic", vendorClass: "v-anthropic", model: "Claude Fable 5.1",
     params: "Mythos-class", maxInput: "1M", maxOutput: "128K",
     inputPrice: "$10", cachePrice: "$0.25", outputPrice: "$50",
     site: "https://platform.claude.com", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 53
+    multimodal: ["text","image"], score: 50
   },
   {
     vendor: "Anthropic", vendorClass: "v-anthropic", model: "Claude Mythos 5.1",
@@ -666,57 +687,71 @@ const models = [
     params: "—", maxInput: "1M", maxOutput: "128K",
     inputPrice: "$5", cachePrice: "$0.5", outputPrice: "$25",
     site: "https://platform.claude.com", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 51
+    multimodal: ["text","image"], score: 44
   },
   {
     vendor: "Anthropic", vendorClass: "v-anthropic", model: "Claude Opus 5.5",
     params: "—", maxInput: "1M", maxOutput: "128K",
-    inputPrice: "$5", cachePrice: "$0.5", outputPrice: "$25",
+    inputPrice: "$4", cachePrice: "$0.2", outputPrice: "$20",
     site: "https://platform.claude.com", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 58
+    multimodal: ["text","image"], score: 59
   },
   {
     vendor: "Anthropic", vendorClass: "v-anthropic", model: "Claude Sonnet 5.5",
     params: "—", maxInput: "1M", maxOutput: "128K",
     inputPrice: "$2", cachePrice: "$0.1", outputPrice: "$10",
     site: "https://platform.claude.com", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 56
+    multimodal: ["text","image"], score: 55
   },
   {
     vendor: "Anthropic", vendorClass: "v-anthropic", model: "Claude Haiku 5.5",
     params: "—", maxInput: "1M", maxOutput: "128K",
     inputPrice: "$0.10 / $0.50", cachePrice: "$0.01 / $0.05", outputPrice: "$0.50 / $2.50",
     site: "https://platform.claude.com", tag: "intl",
-    multimodal: ["text","image"], score: null
+    multimodal: ["text","image"], score: 36
   },
   // ── Gemini ──
+  {
+    vendor: "Google", vendorClass: "v-google", model: "Gemini 4 Carbon",
+    params: "—", maxInput: "1M", maxOutput: "1M",
+    inputPrice: "$2", cachePrice: "$0.1", outputPrice: "$10",
+    site: "https://ai.google.dev", tag: "intl,flagship",
+    multimodal: ["text","image","audio","video"], score: 60
+  },
+  {
+    vendor: "Google", vendorClass: "v-google", model: "Gemini 4 Hydrogen",
+    params: "—", maxInput: "1M", maxOutput: "1M",
+    inputPrice: "$1.5", cachePrice: "$0.075", outputPrice: "$7.5",
+    site: "https://ai.google.dev", tag: "intl,flagship",
+    multimodal: ["text","image","audio","video"], score: 54
+  },
   {
     vendor: "Google", vendorClass: "v-google", model: "Gemini 4 Argon",
     params: "—", maxInput: "1M", maxOutput: "1M",
     inputPrice: "$2", cachePrice: "$0.1", outputPrice: "$10",
     site: "https://ai.google.dev", tag: "intl,flagship",
-    multimodal: ["text"], score: 53
+    multimodal: ["text"], score: 50
   },
   {
     vendor: "Google", vendorClass: "v-google", model: "Gemini 3.8 Flash",
     params: "—", maxInput: "1M", maxOutput: "64K",
     inputPrice: "$0.75", cachePrice: "$0.075", outputPrice: "$3.75",
     site: "https://ai.google.dev", tag: "intl,flagship",
-    multimodal: ["text","image","audio","video"], score: 41
+    multimodal: ["text","image","audio","video"], score: 31
   },
   {
     vendor: "Google", vendorClass: "v-google", model: "Gemini 3.7 Flash",
     params: "—", maxInput: "1M", maxOutput: "64K",
     inputPrice: "$0.75", cachePrice: "$0.075", outputPrice: "$3.75",
     site: "https://ai.google.dev", tag: "intl",
-    multimodal: ["text","image","audio","video"], score: 39
+    multimodal: ["text","image","audio","video"], score: null
   },
   {
     vendor: "Google", vendorClass: "v-google", model: "Gemini 3.1 Pro",
     params: "—", maxInput: "1M", maxOutput: "64K",
     inputPrice: "$2", cachePrice: "$0.2", outputPrice: "$12",
     site: "https://ai.google.dev", tag: "intl,flagship",
-    multimodal: ["text","image","audio","video"], score: 30
+    multimodal: ["text","image","audio","video"], score: null
   },
   // ── GPT ──
   {
@@ -724,56 +759,56 @@ const models = [
     params: "—", maxInput: "1.05M", maxOutput: "128K",
     inputPrice: "$10", cachePrice: "$1", outputPrice: "$50",
     site: "https://openai.com/api/pricing", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 53
+    multimodal: ["text","image"], score: 57
   },
   {
     vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-6.1 Sol",
-    params: "—", maxInput: "1M", maxOutput: "64K",
+    params: "—", maxInput: "1.05M", maxOutput: "128K",
     inputPrice: "$2", cachePrice: "$0.1", outputPrice: "$10",
     site: "https://openai.com/api/pricing", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 52
+    multimodal: ["text","image"], score: 55
   },
   {
     vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-6.1 Terra",
     params: "—", maxInput: "1.05M", maxOutput: "128K",
     inputPrice: "$1", cachePrice: "$0.05", outputPrice: "$5",
     site: "https://openai.com/api/pricing", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 48
+    multimodal: ["text","image"], score: 51
   },
   {
     vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-6 Sol",
-    params: "—", maxInput: "1M", maxOutput: "64K",
-    inputPrice: "$4", cachePrice: "$0.4", outputPrice: "$20",
+    params: "—", maxInput: "1.05M", maxOutput: "128K",
+    inputPrice: "$2", cachePrice: "$0.2", outputPrice: "$10",
     site: "https://openai.com/api/pricing", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 48
+    multimodal: ["text","image"], score: 44
   },
   {
     vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-6 Luna",
-    params: "—", maxInput: "1M", maxOutput: "64K",
-    inputPrice: "$0.2", cachePrice: "$0.02", outputPrice: "$1.2",
+    params: "—", maxInput: "1.05M", maxOutput: "128K",
+    inputPrice: "$0.1", cachePrice: "$0.01", outputPrice: "$0.5",
     site: "https://openai.com/api/pricing", tag: "intl,cheap",
-    multimodal: ["text","image"], score: 37
+    multimodal: ["text","image"], score: 28
   },
   {
     vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-5.6 Sol",
-    params: "—", maxInput: "1M", maxOutput: "32K",
+    params: "—", maxInput: "1.05M", maxOutput: "128K",
     inputPrice: "$4", cachePrice: "$0.4", outputPrice: "$20",
     site: "https://openai.com/api/pricing", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 47
+    multimodal: ["text","image"], score: null
   },
   {
     vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-5.6 Terra",
-    params: "—", maxInput: "1M", maxOutput: "32K",
+    params: "—", maxInput: "1.05M", maxOutput: "128K",
     inputPrice: "$2", cachePrice: "$0.2", outputPrice: "$12",
     site: "https://openai.com/api/pricing", tag: "intl",
-    multimodal: ["text","image"], score: 42
+    multimodal: ["text","image"], score: 32
   },
   {
     vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-5.6 Luna",
-    params: "—", maxInput: "1M", maxOutput: "32K",
+    params: "—", maxInput: "1.05M", maxOutput: "128K",
     inputPrice: "$0.2", cachePrice: "$0.02", outputPrice: "$1.2",
     site: "https://openai.com/api/pricing", tag: "intl,cheap",
-    multimodal: ["text","image"], score: 38
+    multimodal: ["text","image"], score: 24
   },
   // ── 阶跃星辰 ──
   {
@@ -781,14 +816,14 @@ const models = [
     params: "600B MoE (27B active)", maxInput: "1M", maxOutput: "32K",
     inputPrice: "¥7", cachePrice: "¥0.35", outputPrice: "¥20",
     site: "https://platform.stepfun.com", tag: "cn,flagship",
-    multimodal: ["text","image"], score: 44
+    multimodal: ["text","image"], score: 29
   },
   {
     vendor: "阶跃星辰", vendorClass: "v-stepfun", model: "Step 3.7 Flash",
     params: "198B MoE (11B active)", maxInput: "256K", maxOutput: "16K",
     inputPrice: "—", cachePrice: "—", outputPrice: "—",
     site: "https://platform.stepfun.com", tag: "cn",
-    multimodal: ["text","image"], score: 19
+    multimodal: ["text","image"], score: null
   },
   {
     vendor: "阶跃星辰", vendorClass: "v-stepfun", model: "Step 3.5 Flash",
@@ -825,14 +860,29 @@ const models = [
     params: "—", maxInput: "1M", maxOutput: "—",
     inputPrice: "$1.25", cachePrice: "$0.15", outputPrice: "$4.25",
     site: "https://developer.meta.com/ai/models/muse-spark", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 48
+    multimodal: ["text","image"], score: 37
   },
   {
     vendor: "Meta", vendorClass: "v-meta", model: "Muse Wonder",
     params: "—", maxInput: "1M", maxOutput: "—",
     inputPrice: "$4", cachePrice: "$0.2", outputPrice: "$20",
     site: "https://developer.meta.com/ai/models/muse-wonder", tag: "intl,flagship",
-    multimodal: ["text","image"], score: 52
+    multimodal: ["text","image"], score: 44
+  },
+  {
+    vendor: "Meta", vendorClass: "v-meta", model: "Muse Ember",
+    params: "—", maxInput: "1M", maxOutput: "512K",
+    inputPrice: "$0.10", cachePrice: "$0.004", outputPrice: "$0.50",
+    site: "https://dev.meta.ai/docs/muse-ember", tag: "intl,cheap",
+    multimodal: ["text","image","audio","video"], score: 36
+  },
+  // ── Mistral ──
+  {
+    vendor: "Mistral", vendorClass: "v-mistral", model: "Mistral Large 4",
+    params: "1.05T MoE (49B active)", maxInput: "1M", maxOutput: "256K",
+    inputPrice: "$0.7", cachePrice: "$0.07", outputPrice: "$2.1",
+    site: "https://docs.mistral.ai/models/mistral-large-4-0", tag: "intl,flagship,cheap",
+    multimodal: ["text","image"], score: 26
   },
 ];
 
@@ -969,7 +1019,7 @@ function renderMulti(m) {
 }
 function renderScore(s) {
   if (!s) return '<span style="opacity:.4">—</span>';
-  const c = s >= 48 ? 'score-s' : s >= 40 ? 'score-a' : s >= 30 ? 'score-b' : 'score-c';
+  const c = s >= 50 ? 'score-s' : s >= 40 ? 'score-a' : s >= 30 ? 'score-b' : 'score-c';
   return `<span class="score-badge ${c}">${s}</span>`;
 }
 function priceNum(p) {

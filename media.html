@@ -83,6 +83,9 @@
   .v-sensenova{ background: rgba(0,200,160,.15); color: #2dd4bf; }
   .v-stepfun  { background: rgba(139,92,246,.15); color: #a78bfa; }
   .v-agnes    { background: rgba(236,72,153,.15); color: #f472b6; }
+  .v-elevenlabs{ background: rgba(229,231,235,.12); color: #e5e7eb; }
+  .v-kling    { background: rgba(16,185,129,.15); color: #6ee7b7; }
+  .v-iflytek  { background: rgba(163,230,53,.15); color: #a3e635; }
 
   /* 类型徽标 */
   .type-badge {
@@ -248,8 +251,8 @@
 
 <div class="header">
   <h1>🎬 2026 音视频大模型 API 清单</h1>
-  <p>覆盖 13 家厂商 · 视频生成 / 图像生成 / 语音合成 / 语音识别 / 音乐创作</p>
-  <div class="update">数据更新于 2026 年 10 月 · 按官方定价页面 · 价格以原币种 / 美元显示（10/16 移除已停止服务的 Sora 2）</div>
+  <p>覆盖 16 家厂商 · 视频生成 / 图像生成 / 语音合成 / 语音识别 / 音乐创作</p>
+  <div class="update">数据更新于 2026 年 11 月 · 按官方定价页面 · 价格以原币种 / 美元显示</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link">🤖 文本模型</a>
     <a href="media.html" class="nav-link active">🎬 音视频模型</a>
@@ -297,15 +300,11 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：各厂商官方定价页面（OpenAI · Google · Meta · xAI · Agnes AI · 豆包火山 · 阿里百炼 · 智谱 · MiniMax · 商汤 · 阶跃星辰 · 腾讯混元 · 美团）</li>
-    <li>本清单仅收录具备原生音视频 / 图像生成 API 的厂商与模型</li>
-    <li><strong>Sora 2 已移除</strong>：OpenAI 于 2026-03-24 宣布全面终止 Sora 业务，网页 / App 端 4/26 停运、API 已于 9/24 停止服务；10 月中旬 The Information 报道 OpenAI 拟以股权合作方式将 Sora 交由好莱坞背景初创公司改造为面向影视制作的专业工具，尚无公开 API，待正式上线后再评估收录</li>
-    <li>可灵 Kling 4.0（10/16 全量开放创作界面并新增 MCP / CLI 接入，4K / 10-bit HDR 输出即将推出）暂未收录：面向企业与开发者的 API 访问尚未开放</li>
-    <li>GPT-Live-1（9/10 上线 API）为全双工语音方案，$0.05/分钟仅为前端语音层，后端模型与工具调用单独计费</li>
-    <li>Lyria 3.5（9/4 上线）按请求计费 $0.08/首，免费层不提供；单轮生成不可迭代修改</li>
-    <li>Google：<strong>Nano Banana 2.1</strong>（<code>gemini-nano-banana-2.1</code>，10/6 GA）底层为 Gemini 3.6 Flash，支持 1K/2K/4K 与 1:4 / 4:1 / 1:8 / 8:1 宽屏比例，输出 $30/MTok（1K ≈ $0.034、4K ≈ $0.076）、输入 $1.5/MTok</li>
-    <li>Google：<strong>Gemini 3.8 Flash TTS / Flash-Lite TTS</strong>（9/22 GA）分别面向高品质语音设计与高吞吐低成本场景，促销价有效至 2026-12-31</li>
-    <li>Google：<strong>Gemini 3.8 Live / Live Extended Thinking</strong>（9/15 GA）按分钟计费（音频输入 $0.005、输出 $0.018），Extended Thinking 版实际成本约为基础版 4 倍</li>
+    <li>数据来源：各厂商官方定价页面与 API 文档（核查截至 2026-11-14）；仅收录提供原厂 API 的音视频 / 图像模型</li>
+    <li>计费单位各不相同（按秒 / 张 / 千字符 / 小时 / token），跨模型比较请换算到同一任务；限时价：MiniMax H3-Image 4K 5 折至 11/18，Gemini 3.8 Flash TTS 系列促销价至 12/31</li>
+    <li>GPT-Image-2.6 token 单价与 2.5 相同，但 low / medium 质量单张消耗的 token 约为 2.5 的 4.2 / 3.3 倍；Gemini Omni 1.2 Flash 官方只公布 720p 价格，其余分辨率按 token 计费</li>
+    <li>可灵按“单位”计费（1 单位 ≈ ¥1）；SparkAudio 1.0 只提供 token 预付套餐，音频与 token 的换算比例官方未公布</li>
+    <li>暂不收录：腾讯混元 Hy Realtime（API 尚未开放）</li>
   </ul>
 </div>
 
@@ -313,6 +312,13 @@
 /* ─────────── 数据 ─────────── */
 const media = [
   /* ── OpenAI ── */
+  {
+    vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-Image-2.6 (Flare / Sunburst)", type: "image",
+    typeLabel: "🖼️ 图像", cap: "11/4 发布 · Flare 快速迭代 / Sunburst 精细构图 · 新增 SVG 与动图 GIF 输出 · 标注引导编辑",
+    inSpec: "文本 + 参考图", outSpec: "最长边 3840px（&gt;2560×1440 为实验性）· PNG/JPEG/WebP/SVG/GIF",
+    outputPrice: "图片输出 $30/MTok · 图片输入 $8/MTok · 文本输入 $5/MTok（1024² high ≈ $0.053/张）",
+    site: "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst", tag: "overseas"
+  },
   {
     vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-Image-2", type: "image",
     typeLabel: "🖼️ 图像", cap: "SOTA 图像生成与编辑",
@@ -387,6 +393,13 @@ const media = [
   },
 
   /* ── Google ── */
+  {
+    vendor: "Google", vendorClass: "v-google", model: "Gemini Omni 1.2 Flash", type: "video",
+    typeLabel: "🎥 视频", cap: "11/5 GA · 视频生成与对话式多轮编辑 · 原生同步音频 · 首尾帧 / 视频延长 · 品牌元素一致性提升",
+    inSpec: "文本 / 图像（≤10 张参考）/ 视频（≤15s）/ 音频", outSpec: "360p–4K · 24fps · 3–15s（1 秒步进）· 16:9 / 9:16",
+    outputPrice: "$0.07/秒（720p，较 1.1 降 30%）· 按输出 token 计费",
+    site: "https://ai.google.dev/gemini-api/docs/pricing", tag: "overseas"
+  },
   {
     vendor: "Google", vendorClass: "v-google", model: "Veo 3.1", type: "video",
     typeLabel: "🎥 视频", cap: "文/图生视频 · 含音频 · 4K 输出",
@@ -489,6 +502,13 @@ const media = [
     inSpec: "文本 prompt", outSpec: "720p · 5s",
     outputPrice: "¥0.18/秒",
     site: "https://www.volcengine.com/docs/82379/1521309", tag: "cn"
+  },
+  {
+    vendor: "豆包", vendorClass: "v-doubao", model: "Seedream 5.5", type: "image",
+    typeLabel: "🖼️ 图像", cap: "11/9 发布 · 百轮多轮编辑像素级保持 · 原生 RGBA 透明素材 · 图层拆分（1 底图 + 99 图层）+ 富文本 OCR",
+    inSpec: "文本 + 最多 10 张参考图", outSpec: "1.5K / 2K 档 · 总像素 ≤ 约 463 万 · 宽高比 1:16–16:1",
+    outputPrice: "输出 ¥0.13/张（≤261 万像素）· ¥0.23/张（高档）· 输入图 ¥0.05/张",
+    site: "https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5", tag: "cn"
   },
   {
     vendor: "豆包", vendorClass: "v-doubao", model: "Seedream 4.0", type: "image",
@@ -595,6 +615,13 @@ const media = [
     site: "https://platform.minimaxi.com/docs/api-reference/video-generation-v2-create", tag: "cn"
   },
   {
+    vendor: "MiniMax", vendorClass: "v-minimax", model: "MiniMax H3-Image", type: "image",
+    typeLabel: "🖼️ 图像", cap: "11/10 发布并开放权重 · 33.1B DiT · 6 步采样 10 秒出 4K · 文生图 + 多图编辑 · 另有 Highspeed 极速版",
+    inSpec: "文本（≤32000 字符）+ 最多 16 张参考图", outSpec: "1K / 2K / 4K（约 16MP），自定义最高 2000 万像素 · 1:3–3:1",
+    outputPrice: "¥0.143/张 (1K) · ¥0.153/张 (2K) · ¥0.452/张 (4K，11/18 前 5 折)",
+    site: "https://platform.minimaxi.com", tag: "cn"
+  },
+  {
     vendor: "MiniMax", vendorClass: "v-minimax", model: "MiniMax Image-01", type: "image",
     typeLabel: "🖼️ 图像", cap: "文/图生图 · 写实风",
     inSpec: "文本/参考图", outSpec: "≤2048×2048",
@@ -683,6 +710,61 @@ const media = [
     inSpec: "文本/图片/多图", outSpec: "异步任务返回",
     outputPrice: "免费（订阅配额：每日 500 秒）",
     site: "https://agnes-ai.com", tag: "overseas"
+  },
+
+  /* ── ElevenLabs ── */
+  {
+    vendor: "ElevenLabs", vendorClass: "v-elevenlabs", model: "Eleven v4", type: "tts",
+    typeLabel: "🔊 TTS", cap: "9/28 发布 · 新架构，最具表现力 · 自然语言音频标签控制情绪 · 10 秒音频即可克隆",
+    inSpec: "文本（单次 ≤10,000 字符）", outSpec: "90+ 语种 · 多说话人对话",
+    outputPrice: "$0.08/千字符",
+    site: "https://elevenlabs.io/pricing/api", tag: "overseas"
+  },
+  {
+    vendor: "ElevenLabs", vendorClass: "v-elevenlabs", model: "Eleven v4 Turbo", type: "tts",
+    typeLabel: "🔊 TTS", cap: "v4 低延迟版 · 双向流式，面向语音 Agent",
+    inSpec: "文本流", outSpec: "90+ 语种 · 首包约 100ms",
+    outputPrice: "$0.04/千字符",
+    site: "https://elevenlabs.io/pricing/api", tag: "overseas"
+  },
+  {
+    vendor: "ElevenLabs", vendorClass: "v-elevenlabs", model: "Scribe v3", type: "asr",
+    typeLabel: "🔊 ASR", cap: "11/10 发布 · 词错误率较 v2 降 27% · 说话人分离（≤32 人）· 1000 个关键词提示 · 自然语言转写规则",
+    inSpec: "录音文件", outSpec: "文本 + 时间戳 · 90+ 语种",
+    outputPrice: "$0.20/小时（关键词提示 +$0.05/小时）",
+    site: "https://elevenlabs.io/blog/scribe-v3", tag: "overseas"
+  },
+  {
+    vendor: "ElevenLabs", vendorClass: "v-elevenlabs", model: "Scribe v3 Live", type: "asr",
+    typeLabel: "🔊 ASR", cap: "实时转写 · 语义错误率较 v2 Realtime 降 43% · 首次支持实时说话人分离 · 上下文感知轮次检测 · 句中语种切换",
+    inSpec: "实时音频流", outSpec: "流式文本 · 90+ 语种",
+    outputPrice: "$0.22/小时",
+    site: "https://elevenlabs.io/blog/scribe-v3", tag: "overseas"
+  },
+
+  /* ── 快手可灵 ── */
+  {
+    vendor: "快手可灵", vendorClass: "v-kling", model: "Kling 4.0", type: "video",
+    typeLabel: "🎥 视频", cap: "大幅运动与复杂运镜更稳 · 单次原生最长 30 秒 · 成片自带音轨 · Omni Reference 最多 15 个参考素材",
+    inSpec: "文本 / 首帧图 / 参考素材 / 视频（编辑）", outSpec: "720p / 1080p · 3–30s · 16:9 / 9:16 / 1:1 / 21:9",
+    outputPrice: "¥1.0/秒 (720p) · ¥1.5/秒 (1080p) · 含输入视频 ¥0.6 / ¥0.9/秒",
+    site: "https://klingai.com", tag: "cn"
+  },
+  {
+    vendor: "快手可灵", vendorClass: "v-kling", model: "Kling 4.0 Flash", type: "video",
+    typeLabel: "🎥 视频", cap: "4.0 轻量版 · 11/4 开放 API · 低成本快速出片",
+    inSpec: "文本 / 首帧图", outSpec: "720p · 3–20s",
+    outputPrice: "¥0.6/秒 (720p)",
+    site: "https://klingai.com", tag: "cn"
+  },
+
+  /* ── 讯飞星火 ── */
+  {
+    vendor: "讯飞星火", vendorClass: "v-iflytek", model: "SparkAudio 1.0", type: "asr",
+    typeLabel: "🔊 语音理解", cap: "11/12 上线 API · 语音基座大模型 · 转写 / 翻译 / 方言识别 / 说话人分离 / 情感分析 / 环境音理解 / 音频问答 · 全国产算力训练",
+    inSpec: "语音（16k PCM/WAV，单会话 ≤30 分钟）+ 文本", outSpec: "文本 · 99 语种 · 202 种方言",
+    outputPrice: "按 token 预付套餐：2.5 亿 tokens ¥3000 起（约 ¥6–12/百万 tokens）· 个人认证赠 200 万 tokens",
+    site: "https://www.xfyun.cn/doc/spark/spark_audio.html", tag: "cn"
   },
 
   /* ── 腾讯混元 ── */

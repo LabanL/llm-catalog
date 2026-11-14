@@ -282,7 +282,7 @@
 <div class="header">
   <h1>📦 2026 主流开源大模型清单</h1>
   <p>开放权重 · 可私有化部署 · 覆盖文本 / 多模态 / 视觉生成 / 语音</p>
-  <div class="update">数据更新于 2026 年 10 月 · 显存为常见推理配置估算 · 以官方仓库为准</div>
+  <div class="update">数据更新于 2026 年 11 月 · 显存为常见推理配置估算 · 以官方仓库为准</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link">🤖 文本模型 API</a>
     <a href="media.html" class="nav-link">🎬 音视频模型 API</a>
@@ -345,9 +345,10 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：各组织官方仓库（Hugging Face / GitHub / ModelScope）与模型卡公开信息</li>
+    <li>数据来源：各组织官方仓库（Hugging Face / GitHub / ModelScope）与模型卡公开信息（核查截至 2026-11-14）</li>
     <li>「部署门槛」为社区常见推理精度（BF16 / FP8 / INT4 量化）下的显存估算，仅作选型参考</li>
-    <li>标注「可商用」以官方许可证为准，Llama / Gemma / 自定义许可通常附带月活或署名等附加条款，商用前请阅读原文</li>
+    <li>标注「可商用」以官方许可证为准，Llama / Gemma / 自定义许可通常附带月活、营收或署名等附加条款，商用前请阅读原文</li>
+    <li>暂不收录：腾讯 Hy4 正式版（权重尚未发布，表中为 preview 权重）、百度 ERNIE 5.5 Flash（官方称 11/25 开源）</li>
   </ul>
 </div>
 
@@ -439,6 +440,14 @@ const models = [
   },
 
   /* ─────────── 海外 · Mistral ─────────── */
+  {
+    vendor:"Mistral", vendorClass:"v-mistral", model:"Mistral Large 4", cat:"vlm", catLabel:"👁️ 视觉语言",
+    params:"1.05T MoE (49B 激活)", paramsNum:1050, active:"49B", arch:"moe",
+    ctx:"1M", ctxNum:1000, license:"Mistral Ecosystem Open-Weight（修改版 MIT，对外 MaaS 需商业授权）", licClass:"perm",
+    vram:"FP8 约 1.1TB · 16×H100；NVFP4 约 0.6TB · 8×H200", deployNum:1280,
+    feat:"10/29 开放权重（v26.10，代号 Le Chonk）：+1.6B 视觉编码器，160+ 语种，AA v5.0.1 26 分为欧美开源最高；官方提供 FP8 / NVFP4 两版权重，推荐 vLLM / SGLang", tag:"overseas",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/mistralai"},{t:"📖 Docs", u:"https://docs.mistral.ai/models/mistral-large-4-0"}]
+  },
   {
     vendor:"Mistral", vendorClass:"v-mistral", model:"Mistral Small 3.2 24B", cat:"vlm", catLabel:"👁️ 视觉语言",
     params:"24B Dense", paramsNum:24, active:"24B", arch:"dense",
@@ -722,6 +731,14 @@ const models = [
 
   /* ─────────── 国产 · 月之暗面 ─────────── */
   {
+    vendor:"月之暗面", vendorClass:"v-kimi", model:"Kimi K3.1 Pro", cat:"vlm", catLabel:"👁️ 视觉语言",
+    params:"2.8T MoE (104B 激活)", paramsNum:2800, active:"104B", arch:"moe",
+    ctx:"1M", ctxNum:1000, license:"Kimi K3.1-Pro License（MIT 措辞；MaaS 年营收 > $2000 万需另签协议）", licClass:"perm",
+    vram:"32×H100 以上集群", deployNum:3000,
+    feat:"11/4 开放权重：K3 的大规模后训练版，原生多模态，AA v5.0.1 46 分为开源权重第一，Terminal-Bench 4.0 67% 居 AA 子项榜首；月活 > 1 亿或月营收 > $2000 万的产品需显著标注模型名", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/moonshotai/Kimi-K3.1-Pro"}]
+  },
+  {
     vendor:"月之暗面", vendorClass:"v-kimi", model:"Kimi K3", cat:"text", catLabel:"💬 文本/推理",
     params:"2.8T MoE", paramsNum:2800, active:"—", arch:"moe",
     ctx:"1M", ctxNum:1000, license:"Modified MIT（超阈值需商用授权）", licClass:"perm",
@@ -762,6 +779,14 @@ const models = [
     vram:"4×H100 / 原生低精度权重约 252GB", deployNum:320,
     feat:"10/23 开放权重（API 10/19 上线，即此前匿名刷屏的 Space Bunny）：AA 智能指数 43，缓存读取价为输入 1/10，DeepSWE 73.7% / OSWorld V2 61.7，昇腾 / 平头哥 / 昆仑芯 / 摩尔线程 Day-0 适配", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/MiniMaxAI"},{t:"🐙 GitHub", u:"https://github.com/MiniMax-AI"}]
+  },
+  {
+    vendor:"MiniMax", vendorClass:"v-minimax", model:"MiniMax-H3-Image", cat:"image", catLabel:"🖼️ 图像生成",
+    params:"33.1B DiT", paramsNum:33.1, active:"33.1B", arch:"dense",
+    ctx:"—", ctxNum:0, license:"MiniMax-H3-Image Community（年营收 &gt; $100 万需书面授权，不含欧盟 / 英国）", licClass:"nc",
+    vram:"单卡 80GB（BF16）", deployNum:80,
+    feat:"11/10 开放权重：文生图 + 最多 16 张参考图编辑，6 步采样约 10 秒出 4K（16MP），自定义最高 2000 万像素；Qwen3-VL 文本编码器，国产芯片 Day-0 适配", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/MiniMaxAI/MiniMax-H3-Image"},{t:"🐙 GitHub", u:"https://github.com/MiniMax-AI/MiniMax-H3-Image"}]
   },
   {
     vendor:"MiniMax", vendorClass:"v-minimax", model:"MiniMax-M2", cat:"code", catLabel:"💻 代码/Agent",
@@ -854,12 +879,12 @@ const models = [
     links:[{t:"🤗 HF", u:"https://huggingface.co/meituan-longcat"},{t:"🐙 GitHub", u:"https://github.com/meituan-longcat"}]
   },
   {
-    vendor:"美团", vendorClass:"v-meituan", model:"LongCat-2.5-Preview", cat:"text", catLabel:"💬 文本/推理",
+    vendor:"美团", vendorClass:"v-meituan", model:"LongCat-2.5", cat:"vlm", catLabel:"👁️ 视觉语言",
     params:"1.6T MoE (48B 激活)", paramsNum:1600, active:"48B", arch:"moe",
     ctx:"1M", ctxNum:1000, license:"MIT", licClass:"open",
-    vram:"32×H100 以上集群", deployNum:2500,
-    feat:"万亿级开源最新 Preview，MIT 协议", tag:"cn",
-    links:[{t:"🤗 HF", u:"https://huggingface.co/meituan-longcat"},{t:"🐙 GitHub", u:"https://github.com/meituan-longcat"}]
+    vram:"32×H100 以上集群（另有 W4A4 量化版）", deployNum:2500,
+    feat:"11/10 正式开源（取代 9/25 Preview）：原生多模态长程智能体模型，面向复杂代码库与完整项目构建，针对单卡 &lt;80GB 的国产算力芯片深度优化，全程国产芯片训练", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/meituan-longcat/LongCat-2.5"},{t:"📝 Blog", u:"https://longcat.ai/blog/longcat-2.5/"}]
   },
   {
     vendor:"昆仑万维", vendorClass:"v-kunlun", model:"Matrix-Game 4.0", cat:"video", catLabel:"🎥 视频生成",
