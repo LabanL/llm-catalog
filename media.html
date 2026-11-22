@@ -86,6 +86,8 @@
   .v-elevenlabs{ background: rgba(229,231,235,.12); color: #e5e7eb; }
   .v-kling    { background: rgba(16,185,129,.15); color: #6ee7b7; }
   .v-iflytek  { background: rgba(163,230,53,.15); color: #a3e635; }
+  .v-heygen   { background: rgba(244,63,94,.15); color: #fb7185; }
+  .v-ms       { background: rgba(56,189,248,.15); color: #7dd3fc; }
 
   /* 类型徽标 */
   .type-badge {
@@ -251,8 +253,8 @@
 
 <div class="header">
   <h1>🎬 2026 音视频大模型 API 清单</h1>
-  <p>覆盖 16 家厂商 · 视频生成 / 图像生成 / 语音合成 / 语音识别 / 音乐创作</p>
-  <div class="update">数据更新于 2026 年 11 月 · 按官方定价页面 · 价格以原币种 / 美元显示</div>
+  <p>覆盖 18 家厂商 · 视频生成 / 图像生成 / 语音合成 / 语音识别 / 音乐创作</p>
+  <div class="update">数据更新于 2026 年 11 月 22 日 · 按官方定价页面 · 价格以原币种 / 美元显示</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link">🤖 文本模型</a>
     <a href="media.html" class="nav-link active">🎬 音视频模型</a>
@@ -300,9 +302,10 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：各厂商官方定价页面与 API 文档（核查截至 2026-11-14）；仅收录提供原厂 API 的音视频 / 图像模型</li>
-    <li>计费单位各不相同（按秒 / 张 / 千字符 / 小时 / token），跨模型比较请换算到同一任务；限时价：MiniMax H3-Image 4K 5 折至 11/18，Gemini 3.8 Flash TTS 系列促销价至 12/31</li>
+    <li>数据来源：各厂商官方定价页面与 API 文档（核查截至 2026-11-22）；仅收录提供原厂 API 的音视频 / 图像模型</li>
+    <li>计费单位各不相同（按秒 / 张 / 千字符 / 小时 / token），跨模型比较请换算到同一任务；MiniMax H3-Image 4K 限时 5 折（官方页面仍有效），Gemini 3.8 Flash TTS 系列促销价至 12/31</li>
     <li>GPT-Image-2.6 token 单价与 2.5 相同，但 low / medium 质量单张消耗的 token 约为 2.5 的 4.2 / 3.3 倍；Gemini Omni 1.2 Flash 官方只公布 720p 价格，其余分辨率按 token 计费</li>
+    <li>Genie 4 按流式输出秒计费（$17.50/1M video tokens），单次最长 120s；MAI Image 2.7 为 Microsoft Foundry 公测价，正式价可能调整；Kling Image 4.0 参考图另计 $0.003/张；HeyGen Avatar 6 Turbo 为 $0.05/秒</li>
     <li>可灵按“单位”计费（1 单位 ≈ ¥1）；SparkAudio 1.0 只提供 token 预付套餐，音频与 token 的换算比例官方未公布</li>
     <li>暂不收录：腾讯混元 Hy Realtime（API 尚未开放）</li>
   </ul>
@@ -376,6 +379,15 @@ const media = [
     site: "https://x.ai", tag: "intl"
   },
 
+  /* ── HeyGen ── */
+  {
+    vendor: "HeyGen", vendorClass: "v-heygen", model: "HeyGen Avatar 6 / Turbo", type: "video",
+    typeLabel: "🎥 数字人", cap: "11/17 发布 · 单张照片 + 音频生成说话视频 · 2K · 无固定时长（示例 25–28 分钟）· 手势/多角色",
+    inSpec: "照片 + 音频 / 文本脚本", outSpec: "1080p / 2K · 按时长",
+    outputPrice: "Avatar 6 $0.10/秒 · Turbo $0.05/秒",
+    site: "https://heygen.com/models/heygen-avatar-6", tag: "overseas"
+  },
+
   /* ── Meta ── */
   {
     vendor: "Meta", vendorClass: "v-meta", model: "Muse Image（代号 Mango）", type: "image",
@@ -392,12 +404,28 @@ const media = [
     site: "https://ai.meta.com", tag: "overseas"
   },
 
+  /* ── Microsoft AI ── */
+  {
+    vendor: "Microsoft AI", vendorClass: "v-ms", model: "MAI Image 2.7 / 2.7 Flash", type: "image",
+    typeLabel: "🖼️ 图像", cap: "11/17 公测 · 生成+编辑 · 透明背景 · 最高 2048×2048 · AA 图像编辑第 1",
+    inSpec: "文本 / 参考图", outSpec: "1K / 2K（≤2048×2048）· PNG 透明",
+    outputPrice: "2.7 约 $35/千张（$0.035/张）· Flash 约 $10/千张（$0.01/张，1024×1024）",
+    site: "https://microsoft.ai/news/introducing-mai-image-2-7", tag: "overseas"
+  },
+
   /* ── Google ── */
   {
     vendor: "Google", vendorClass: "v-google", model: "Gemini Omni 1.2 Flash", type: "video",
     typeLabel: "🎥 视频", cap: "11/5 GA · 视频生成与对话式多轮编辑 · 原生同步音频 · 首尾帧 / 视频延长 · 品牌元素一致性提升",
     inSpec: "文本 / 图像（≤10 张参考）/ 视频（≤15s）/ 音频", outSpec: "360p–4K · 24fps · 3–15s（1 秒步进）· 16:9 / 9:16",
     outputPrice: "$0.07/秒（720p，较 1.1 降 30%）· 按输出 token 计费",
+    site: "https://ai.google.dev/gemini-api/docs/pricing", tag: "overseas"
+  },
+  {
+    vendor: "Google", vendorClass: "v-google", model: "Genie 4", type: "video",
+    typeLabel: "🌍 世界模型", cap: "11/18 Project Genie · 11/19 Gemini API · 交互式世界生成 · 实时键盘漫游 + 文本改写天气/光照/事件 · 原生 48kHz 立体声 · SynthID 水印",
+    inSpec: "文本 / 16:9 参考图", outSpec: "720p · 24fps · 16:9 · 单次最长 120s",
+    outputPrice: "$0.10/秒（$17.50/1M video tokens，约 $6.05/分钟）",
     site: "https://ai.google.dev/gemini-api/docs/pricing", tag: "overseas"
   },
   {
@@ -618,7 +646,7 @@ const media = [
     vendor: "MiniMax", vendorClass: "v-minimax", model: "MiniMax H3-Image", type: "image",
     typeLabel: "🖼️ 图像", cap: "11/10 发布并开放权重 · 33.1B DiT · 6 步采样 10 秒出 4K · 文生图 + 多图编辑 · 另有 Highspeed 极速版",
     inSpec: "文本（≤32000 字符）+ 最多 16 张参考图", outSpec: "1K / 2K / 4K（约 16MP），自定义最高 2000 万像素 · 1:3–3:1",
-    outputPrice: "¥0.143/张 (1K) · ¥0.153/张 (2K) · ¥0.452/张 (4K，11/18 前 5 折)",
+    outputPrice: "¥0.143/张 (1K) · ¥0.153/张 (2K) · ¥0.226/张 (4K，限时 5 折；原价 ¥0.452)",
     site: "https://platform.minimaxi.com", tag: "cn"
   },
   {
@@ -756,6 +784,13 @@ const media = [
     inSpec: "文本 / 首帧图", outSpec: "720p · 3–20s",
     outputPrice: "¥0.6/秒 (720p)",
     site: "https://klingai.com", tag: "cn"
+  },
+  {
+    vendor: "快手可灵", vendorClass: "v-kling", model: "Kling Image 4.0", type: "image",
+    typeLabel: "🖼️ 图像", cap: "11/17 API · 原生 8K · 单图 2000 字符 / 7 语言 · 单 prompt 最多 10 张同风格图 · 15K token prompt · 110+ 调色预设",
+    inSpec: "文本 / 参考图（≤10 张）", outSpec: "2K / 4K / 8K（8192×8192）",
+    outputPrice: "$0.063/张 (2K) · $0.094/张 (4K) · $0.157/张 (8K) · 参考图 $0.003/张",
+    site: "https://kling.ai/document-api/pricing/base/image", tag: "cn"
   },
 
   /* ── 讯飞星火 ── */

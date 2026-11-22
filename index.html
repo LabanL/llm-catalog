@@ -167,6 +167,7 @@
   .v-agnes    { background: rgba(236,72,153,.15); color: #f472b6; }
   .v-mistral  { background: rgba(249,115,22,.15); color: #fdba74; }
   .v-baidu    { background: rgba(96,165,250,.15); color: #93c5fd; }
+  .v-thinkingmachines { background: rgba(20,184,166,.15); color: #2dd4bf; }
 
   .multi-badge {
     display: inline-block;
@@ -309,8 +310,8 @@
 
 <div class="header">
   <h1><span class="emoji">🤖</span> <span class="title-text">2026 大模型 API 清单</span></h1>
-  <p>覆盖 20 家厂商 · 68 款主流模型 · 价格 / 上下文 / 参数量全维度对比</p>
-  <div class="update">数据更新于 2026 年 11 月 · 价格均为每百万 Token · 人民币（¥）/ 美元（$）</div>
+  <p>覆盖 21 家厂商 · 74 款主流模型 · 价格 / 上下文 / 参数量全维度对比</p>
+  <div class="update">数据更新于 2026 年 11 月 22 日 · 价格均为每百万 Token · 人民币（¥）/ 美元（$）</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link active">🤖 文本模型</a>
     <a href="media.html" class="nav-link">🎬 音视频模型</a>
@@ -321,7 +322,7 @@
 <div class="stats" id="stats">
   <div class="stat-card"><div class="num" id="count">0</div><div class="label">模型总数</div></div>
   <div class="stat-card"><div class="num" id="cheapest">—</div><div class="label">最低输入价</div></div>
-  <div class="stat-card"><div class="num" id="vendors">20</div><div class="label">厂商数量</div></div>
+  <div class="stat-card"><div class="num" id="vendors">21</div><div class="label">厂商数量</div></div>
   <div class="stat-card"><div class="num" id="maxctx">—</div><div class="label">最大上下文</div></div>
 </div>
 
@@ -373,14 +374,16 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：Artificial Analysis · 各厂商官方定价页面（核查截至 2026-11-14），价格可能随时调整，以官网为准</li>
-    <li>评分：Artificial Analysis Intelligence Index <strong>v5.0.1</strong>（11/14 快照，9 项评测、知识工作 / 编程 / 科学 / 通用各占 25%），取各模型最高推理强度档；与旧版 v4.3.2 分数不可直接比较；颜色分档 ≥50 绿 · 40–49 紫 · 30–39 橙 · &lt;30 灰</li>
-    <li>评分留空：AA v5.0.1 未收录或未在最高推理档重测（如 Kimi K3 仅测 low 档）；Mythos 系列为受限访问模型，AA 未评测；Qwen3.8 Flash 分数取自其开源权重版 Qwen3.8-Flash-Next</li>
-    <li>限时价（表中为当前实付价）：Gemini 4 Carbon / Argon 尝鲜价、GPT-5.6 Sol 促销价均至 11/30，之后 Gemini 恢复 $4 / $20；ERNIE 5.5 Flash 5 折至 11/30（原价 ¥2 / ¥0.2 / ¥8）；Hy4 5 折至 12/31（原价 ¥6 / ¥0.3 / ¥18）；Spark X2.6 限时 6 折（原价 ¥1.5 / ¥6）；LongCat-2.5 为限时价</li>
+    <li>数据来源：Artificial Analysis · 各厂商官方定价页面（核查截至 2026-11-22），价格可能随时调整，以官网为准</li>
+    <li>评分：Artificial Analysis Intelligence Index <strong>v5.0.1</strong>（11/14 快照、11/22 复核，9 项评测、知识工作 / 编程 / 科学 / 通用各占 25%），取各模型最高推理强度档；与旧版 v4.3.2 分数不可直接比较；颜色分档 ≥50 绿 · 40–49 紫 · 30–39 橙 · &lt;30 灰</li>
+    <li>评分留空：AA v5.0.1 未收录或未在最高推理档重测（如 Kimi K3 仅测 low 档、Hy4 Flash 暂未收录）；Mythos 系列为受限访问模型，AA 未评测；Qwen3.8 Flash 分数取自其开源权重版 Qwen3.8-Flash-Next</li>
+    <li>限时价（表中为当前实付价）：Gemini 4 Carbon / Argon 尝鲜价、GPT-5.6 Sol 促销价均至 11/30，之后 Gemini 恢复 $4 / $20；ERNIE 5.5 Flash 5 折至 11/30（原价 ¥2 / ¥0.2 / ¥8）；Hy4 5 折至 12/31（原价 ¥6 / ¥0.3 / ¥18）；Spark X2.6 限时 6 折（原价 ¥1.5 / ¥6）；LongCat-2.5 为限时价；Hy4 Flash 表中为标准价 ¥0.5 / ¥0.02 / ¥2，腾讯云 TokenHub 5 折至 11/30</li>
     <li>分档计价：DeepSeek、ERNIE 表中为高峰价，空闲时段半价（DeepSeek 高峰为工作日 9:00–12:00、14:00–18:00，ERNIE 高峰为 8:00–22:00）；OpenAI 单次输入超 272K 时整次请求输入 ×2、输出 ×1.5；Grok 4.7、Muse Ember 单次输入超 200K 切换长上下文费率；Claude Haiku 5.5 按 ≤100K / &gt;100K 两档计价</li>
     <li>高速档另计：Claude Fable / Mythos 5.2 Fast 模式 $16 / $80；GPT-6.1 Sol Ultrafast 为标准价 6 倍；Kimi K3.1 Pro 高速版 ¥26 / ¥136；Grok 4.7 高速变体价格翻倍；MiMo V2.6 Pro 另有 UltraSpeed 档</li>
+    <li>延迟处理：OpenAI GPT-6.2 Astra / Sol 可选择 2 小时 / 8 小时等待档，分别约 7 折 / 6 折</li>
+    <li>定价参考：Gemini 4 Neon 为 $3 / $0.15 / $15，较 Carbon 标准价低 25%；Qwen4-Max 国内 ¥10 / ¥0.5 / ¥30、国际 $1.50 / $0.075 / $4.50</li>
     <li>规格说明：Gemini 4 系列输入与输出共享 1M 统一窗口，单次同步输出 64K，long decode 可至约 1M；Claude Mythos 5.1 / 5.2 仅向通过 Anthropic 验证计划的组织开放；SenseNova 6.8 Flash 暂无官方按量价（经 Token Plan 公测提供）；<code>deepseek-flash</code> 即 DeepSeek-V4.1-Flash-1017</li>
-    <li>暂不收录：Qwen4-Max-Preview（仅 Token Plan 订阅，11/25 下线）、Grok 4.8（未正式发布，无 API）、Muse Wonder Full（仅 Muse Code 订阅）、GLM-5.5（未发布）</li>
+    <li>暂不收录：Grok 4.8（未正式发布，无 API）、Muse Wonder Full（仅 Muse Code 订阅）、GLM-5.5（未发布）、Gemini 4 Neon Cyber（仅 Fairwind 计划）</li>
   </ul>
 </div>
 
@@ -506,6 +509,13 @@ const models = [
     site: "https://bailian.console.aliyun.com", tag: "cn,flagship",
     multimodal: ["text","image","video"], score: 34
   },
+  {
+    vendor: "阿里 (通义)", vendorClass: "v-qwen", model: "Qwen4-Max",
+    params: "2.4T MoE (71B active) + 328B N-gram", maxInput: "1M", maxOutput: "256K",
+    inputPrice: "¥10", cachePrice: "¥0.5", outputPrice: "¥30",
+    site: "https://bailian.console.aliyun.com", tag: "cn,flagship",
+    multimodal: ["text","image","video"], score: 43
+  },
   // ── 智谱 GLM ──
   {
     vendor: "智谱 AI", vendorClass: "v-glm", model: "GLM-5.3",
@@ -535,6 +545,13 @@ const models = [
     inputPrice: "¥3", cachePrice: "¥0.15", outputPrice: "¥9",
     site: "https://hunyuan.tencent.com", tag: "cn,flagship",
     multimodal: ["text","image"], score: 35
+  },
+  {
+    vendor: "腾讯混元", vendorClass: "v-tencent", model: "Hy4 Flash",
+    params: "220B MoE (12B active)", maxInput: "1M", maxOutput: "—",
+    inputPrice: "¥0.5", cachePrice: "¥0.02", outputPrice: "¥2",
+    site: "https://hunyuan.tencent.com", tag: "cn,cheap",
+    multimodal: ["text","image"], score: null
   },
   {
     vendor: "腾讯混元", vendorClass: "v-tencent", model: "Hy3",
@@ -719,6 +736,13 @@ const models = [
     multimodal: ["text","image","audio","video"], score: 60
   },
   {
+    vendor: "Google", vendorClass: "v-google", model: "Gemini 4 Neon",
+    params: "—", maxInput: "1M", maxOutput: "1M",
+    inputPrice: "$3", cachePrice: "$0.15", outputPrice: "$15",
+    site: "https://ai.google.dev", tag: "intl,flagship",
+    multimodal: ["text","image","audio","video"], score: 61
+  },
+  {
     vendor: "Google", vendorClass: "v-google", model: "Gemini 4 Hydrogen",
     params: "—", maxInput: "1M", maxOutput: "1M",
     inputPrice: "$1.5", cachePrice: "$0.075", outputPrice: "$7.5",
@@ -754,6 +778,20 @@ const models = [
     multimodal: ["text","image","audio","video"], score: null
   },
   // ── GPT ──
+  {
+    vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-6.2 Astra",
+    params: "—", maxInput: "1.05M", maxOutput: "128K",
+    inputPrice: "$8", cachePrice: "$0.40", outputPrice: "$40",
+    site: "https://openai.com/api/pricing", tag: "intl,flagship",
+    multimodal: ["text","image"], score: 62
+  },
+  {
+    vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-6.2 Sol",
+    params: "—", maxInput: "1.05M", maxOutput: "128K",
+    inputPrice: "$2", cachePrice: "$0.10", outputPrice: "$10",
+    site: "https://openai.com/api/pricing", tag: "intl,flagship",
+    multimodal: ["text","image"], score: 57
+  },
   {
     vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-6 Astra",
     params: "—", maxInput: "1.05M", maxOutput: "128K",
@@ -883,6 +921,14 @@ const models = [
     inputPrice: "$0.7", cachePrice: "$0.07", outputPrice: "$2.1",
     site: "https://docs.mistral.ai/models/mistral-large-4-0", tag: "intl,flagship,cheap",
     multimodal: ["text","image"], score: 26
+  },
+  // ── Thinking Machines ──
+  {
+    vendor: "Thinking Machines", vendorClass: "v-thinkingmachines", model: "Inkling 2 Mini",
+    params: "26.4B MoE (3.4B active, looped)", maxInput: "1M", maxOutput: "—",
+    inputPrice: "$0.15", cachePrice: "$0.015", outputPrice: "$0.50",
+    site: "https://thinkingmachines.ai", tag: "intl,cheap",
+    multimodal: ["text","image"], score: 20
   },
 ];
 

@@ -84,6 +84,8 @@
   .v-others   { background: rgba(148,163,184,.15);color: #cbd5e1; }
   .v-iflytek  { background: rgba(163,230,53,.15); color: #a3e635; }
   .v-kunlun   { background: rgba(6,182,212,.15);  color: #22d3ee; }
+  .v-thinkingmachines { background: rgba(20,184,166,.15); color: #2dd4bf; }
+  .v-sensenova{ background: rgba(0,200,160,.15); color: #2dd4bf; }
 
   /* 类别徽标 */
   .cat-badge {
@@ -282,7 +284,7 @@
 <div class="header">
   <h1>📦 2026 主流开源大模型清单</h1>
   <p>开放权重 · 可私有化部署 · 覆盖文本 / 多模态 / 视觉生成 / 语音</p>
-  <div class="update">数据更新于 2026 年 11 月 · 显存为常见推理配置估算 · 以官方仓库为准</div>
+  <div class="update">数据更新于 2026 年 11 月 22 日 · 显存为常见推理配置估算 · 以官方仓库为准</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link">🤖 文本模型 API</a>
     <a href="media.html" class="nav-link">🎬 音视频模型 API</a>
@@ -345,10 +347,10 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：各组织官方仓库（Hugging Face / GitHub / ModelScope）与模型卡公开信息（核查截至 2026-11-14）</li>
+    <li>数据来源：各组织官方仓库（Hugging Face / GitHub / ModelScope）与模型卡公开信息（核查截至 2026-11-22）</li>
     <li>「部署门槛」为社区常见推理精度（BF16 / FP8 / INT4 量化）下的显存估算，仅作选型参考</li>
     <li>标注「可商用」以官方许可证为准，Llama / Gemma / 自定义许可通常附带月活、营收或署名等附加条款，商用前请阅读原文</li>
-    <li>暂不收录：腾讯 Hy4 正式版（权重尚未发布，表中为 preview 权重）、百度 ERNIE 5.5 Flash（官方称 11/25 开源）</li>
+    <li>暂不收录：腾讯 Hy4 正式版权重仍未发布（表中为 preview 权重）；百度 ERNIE 5.5 Flash 权重计划 11/25 开源；Qwen4 系列小尺寸开源权重尚未发布</li>
   </ul>
 </div>
 
@@ -479,6 +481,16 @@ const models = [
     vram:"端侧 8GB", deployNum:8,
     feat:"边缘 / 端侧推理，Apache 2.0", tag:"overseas",
     links:[{t:"🤗 HF", u:"https://huggingface.co/mistralai/Ministral-8B-Instruct-2410"}]
+  },
+
+  /* ─────────── 海外 · Thinking Machines ─────────── */
+  {
+    vendor:"Thinking Machines", vendorClass:"v-thinkingmachines", model:"Inkling 2 Mini", cat:"vlm", catLabel:"👁️ 视觉语言",
+    params:"26.4B MoE (3.4B 激活)", paramsNum:26, active:"3.4B", arch:"moe",
+    ctx:"1M", ctxNum:1000, license:"Apache 2.0", licClass:"open",
+    vram:"32GB 内存/显存（约 20GB 权重）", deployNum:32,
+    feat:"11/20 发布：循环 Transformer，26.4B 总参数 / 3.4B 激活（循环 3 次计算等效 5.4B），文本 + 图像，MacBook / DGX Spark 可跑；AA 智能指数 20，官方 API $0.15 / $0.50", tag:"overseas",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/thinkingmachines/Inkling-2-Mini"},{t:"🏠 官网", u:"https://thinkingmachines.ai"}]
   },
 
   /* ─────────── 海外 · 其他 ─────────── */
@@ -805,6 +817,14 @@ const models = [
     links:[{t:"🤗 HF", u:"https://huggingface.co/tencent"},{t:"🐙 GitHub", u:"https://github.com/Tencent-Hunyuan"}]
   },
   {
+    vendor:"腾讯混元", vendorClass:"v-tencent", model:"Hy4 Flash", cat:"vlm", catLabel:"👁️ 视觉语言",
+    params:"220B MoE (12B 激活)", paramsNum:220, active:"12B", arch:"moe",
+    ctx:"1M", ctxNum:1000, license:"Tencent Hy License（MaaS 年营收 >$5000 万或月活 >1 亿需授权）", licClass:"perm",
+    vram:"8×H200 / FP8（约 287GB 权重）", deployNum:300,
+    feat:"11/16 API、11/17 开源：155.5B 主干 + 63.5B Engram，原生文本 / 图像，1M 上下文；官方称任务成本约为 Hy4 的 1/20、DeepSeek-V4.1-Flash-1017 的 1/8", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/tencent/Hy4-flash"},{t:"🐙 GitHub", u:"https://github.com/Tencent-Hunyuan/Hy4-flash"}]
+  },
+  {
     vendor:"腾讯混元", vendorClass:"v-tencent", model:"Hy3 (Hunyuan-TurboS)", cat:"text", catLabel:"💬 文本/推理",
     params:"295B MoE", paramsNum:295, active:"—", arch:"moe",
     ctx:"192K", ctxNum:192, license:"Apache 2.0", licClass:"open",
@@ -885,6 +905,22 @@ const models = [
     vram:"32×H100 以上集群（另有 W4A4 量化版）", deployNum:2500,
     feat:"11/10 正式开源（取代 9/25 Preview）：原生多模态长程智能体模型，面向复杂代码库与完整项目构建，针对单卡 &lt;80GB 的国产算力芯片深度优化，全程国产芯片训练", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/meituan-longcat/LongCat-2.5"},{t:"📝 Blog", u:"https://longcat.ai/blog/longcat-2.5/"}]
+  },
+  {
+    vendor:"美团", vendorClass:"v-meituan", model:"LongCat-Video-Avatar 1.6", cat:"video", catLabel:"🎥 视频生成",
+    params:"13.6B DiT（基于 LongCat-Video）", paramsNum:14, active:"13.6B", arch:"dense",
+    ctx:"—", ctxNum:0, license:"MIT", licClass:"open",
+    vram:"约 24GB（INT8，双卡示例）", deployNum:24,
+    feat:"11/15 升级：单张照片 + 音频驱动数字人，单/多人，稳定生成 10 分钟以上，改善唇音同步与长视频漂移；人工偏好 Arena 仅次于 OmniHuman-2.0", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6"},{t:"🐙 GitHub", u:"https://github.com/meituan-longcat/LongCat-Video"}]
+  },
+  {
+    vendor:"商汤 SenseNova", vendorClass:"v-sensenova", model:"SenseNova Loop-9B", cat:"vlm", catLabel:"👁️ 视觉语言",
+    params:"9B Dense（32 层循环为 56 层计算）", paramsNum:9, active:"9B", arch:"dense",
+    ctx:"512K", ctxNum:512, license:"Apache 2.0", licClass:"open",
+    vram:"单卡 10GB（4bit）/ 15GB（256K 长上下文）", deployNum:10,
+    feat:"11/17 发布：Loop 结构复用中间层，4bit 权重约 4.9GB，官方称约 9B 参数达到 Qwen3.8-27B 级别 Agent / 数据分析表现", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/sensenova/SenseNova-Loop-9B"},{t:"🐙 GitHub", u:"https://github.com/OpenSenseNova/SenseNova-Loop"}]
   },
   {
     vendor:"昆仑万维", vendorClass:"v-kunlun", model:"Matrix-Game 4.0", cat:"video", catLabel:"🎥 视频生成",

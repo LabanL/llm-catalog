@@ -1,11 +1,11 @@
 # 🤖 2026 大模型 API 清单
 
-实时对比 20 家厂商、68 款主流大模型的 API 定价、上下文窗口、多模态能力与综合评分。
+实时对比 21 家厂商、74 款主流大模型的 API 定价、上下文窗口、多模态能力与综合评分。
 
 本仓库包含三份数据清单：
-- **[`index.html`](./index.html)** — 文本大模型（对话/推理/代码）：20 家厂商，68 款模型
-- **[`media.html`](./media.html)** — 音视频大模型（视频/图像/TTS/ASR/音乐）：16 家厂商，66 款模型
-- **[`open-source.html`](./open-source.html)** — 主流开源大模型（开放权重/可私有化部署）：29 家组织，69 款模型
+- **[`index.html`](./index.html)** — 文本大模型（对话/推理/代码）：21 家厂商，74 款模型
+- **[`media.html`](./media.html)** — 音视频大模型（视频/图像/TTS/ASR/音乐）：18 家厂商，70 款模型
+- **[`open-source.html`](./open-source.html)** — 主流开源大模型（开放权重/可私有化部署）：31 家组织，73 款模型
 
 🔗 **在线访问**：https://labanl.github.io/llm-catalog/
 
@@ -15,7 +15,7 @@
 
 | 字段 | 说明 |
 |------|------|
-| 模型厂商 | OpenAI / Anthropic / Google / Meta / Mistral / DeepSeek / 豆包 / 通义千问 / 智谱AI / MiniMax / 商汤 SenseNova / 月之暗面 / 小米 / 腾讯混元 / xAI / 美团 / 讯飞星火 / 百度文心 / 阶跃星辰 / Agnes AI |
+| 模型厂商 | OpenAI / Anthropic / Google / Meta / Mistral / DeepSeek / 豆包 / 通义千问 / 智谱AI / MiniMax / 商汤 SenseNova / 月之暗面 / 小米 / 腾讯混元 / xAI / 美团 / 讯飞星火 / 百度文心 / 阶跃星辰 / Agnes AI / Thinking Machines |
 | 模型名称 | 含版本号 |
 | 模型参数量 | 已公开的标注 |
 | 最大输入 | 上下文窗口长度 |
@@ -24,14 +24,14 @@
 | 缓存命中价格 | Prompt Cache 折扣价 |
 | 输出价格 | 每百万 token |
 | 多模态 | 支持的输入类型（文本/图片/音频/视频） |
-| 评分 | Artificial Analysis Intelligence Index v5.0.1（2026-11-14 快照，全表统一口径，取各模型最高推理强度档） |
+| 评分 | Artificial Analysis Intelligence Index v5.0.1（2026-11-14 快照、11/22 复核，全表统一口径，取各模型最高推理强度档） |
 | 官网地址 | 各厂商官方定价页面 |
 
 ### 音视频模型 (media.html)
 
 | 字段 | 说明 |
 |------|------|
-| 模型厂商 | OpenAI / Google / Meta / xAI / ElevenLabs / Agnes AI / 豆包 / 通义千问 / 智谱AI / MiniMax / 商汤 SenseNova / 阶跃星辰 / 腾讯混元 / 美团 / 快手可灵 / 讯飞星火 |
+| 模型厂商 | OpenAI / Google / Meta / xAI / ElevenLabs / Microsoft AI / HeyGen / Agnes AI / 豆包 / 通义千问 / 智谱AI / MiniMax / 商汤 SenseNova / 阶跃星辰 / 腾讯混元 / 美团 / 快手可灵 / 讯飞星火 |
 | 模型名称 | 含版本号 |
 | 类型 | 🎥 视频 / 🖼️ 图像 / 🔊 TTS/ASR / 🎵 音乐 |
 | 关键能力 | 模型特性描述 |
@@ -44,7 +44,7 @@
 
 | 字段 | 说明 |
 |------|------|
-| 组织 / 厂商 | Meta / OpenAI / Google / Mistral / DeepSeek / 阿里通义 / 智谱 / 月之暗面 / MiniMax / 腾讯混元 / 百度文心 / 小米 / 阶跃星辰 / 美团 / 讯飞星火 / 面壁 / 上海 AI Lab / 微软 / NVIDIA / IBM / xAI 等 |
+| 组织 / 厂商 | Meta / OpenAI / Google / Mistral / DeepSeek / 阿里通义 / 智谱 / 月之暗面 / MiniMax / 腾讯混元 / 百度文心 / 小米 / 阶跃星辰 / 美团 / 商汤 / 讯飞星火 / 面壁 / 上海 AI Lab / 微软 / NVIDIA / Thinking Machines / IBM / xAI 等 |
 | 模型 | 含版本与规模标识 |
 | 类别 | 💬 文本/推理 · 🌟 全模态 · 👁️ 视觉语言 · 🎥 视频生成 · 🖼️ 图像/3D 生成 · 💻 代码/Agent |
 | 参数量 | 总参数 / MoE 激活参数 |
@@ -65,12 +65,26 @@
 ## 📊 数据来源
 
 - 定价数据：各厂商官方定价页面
-- 评分数据：[Artificial Analysis](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) Intelligence Index **v5.0.1**（2026-11-14 快照，全表统一口径，取各模型最高推理强度档 max / xhigh / high；v5 与此前 v4.3.2 分数不可直接比较）
+- 评分数据：[Artificial Analysis](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) Intelligence Index **v5.0.1**（2026-11-14 快照、11/22 复核，全表统一口径，取各模型最高推理强度档 max / xhigh / high；v5 与此前 v4.3.2 分数不可直接比较）
 - 多模态能力：各厂商官方文档
 - 开源模型：各组织官方模型卡与仓库 README（协议与参数以官方为准）
 
 ## 🗓️ 更新记录
 
+- **2026-11-22**（本轮核查窗口 11/14–11/22）：
+  - 文本页（68 → 74 款，20 → 21 家）：新增 **GPT-6.2 Astra / GPT-6.2 Sol**、**Gemini 4 Neon**、**Qwen4-Max**、**Hy4 Flash**、**Inkling 2 Mini**
+  - OpenAI：新增 **GPT-6.2 Astra / GPT-6.2 Sol**（11/17，`gpt-6.2-astra` / `gpt-6.2-sol`，均 1.05M 输入 / 128K 输出、文本 + 图像输入；Astra **$8 / $0.40 缓存 / $40**，较 GPT-6 Astra 输入输出降 20%、缓存降 60%，AA **62** 全球第 2；Sol 沿用 GPT-6.1 Sol 价格 **$2 / $0.10 / $10**，AA **57**）；11/17 起两款支持 2 小时 / 8 小时延迟处理，约 7 折 / 6 折；GPT-6 Astra、GPT-6.1 Sol 保留
+  - Google：新增 **Gemini 4 Neon**（11/18，`gemini-4-neon`，1M 统一窗口 / 长解码至 1M，文本 + 图像 + 音频 + 视频输入，四个思考档；**$3 / $0.15 / $15**，较 Carbon 标准价低 25%；AA **61** 全球第 3）；Carbon / Hydrogen / Argon 保留
+  - 阿里通义：新增 **Qwen4-Max**（11/16 正式版，2.4T MoE / 71B 激活 + 328B N-gram，1M / 256K，文本 + 图像 + 视频输入；国内 **¥10 / ¥0.5 / ¥30**、国际 **$1.50 / $0.075 / $4.50**，国际价较 Qwen3.8 Max 降约 25%；AA **43**）；Qwen3.8 系列保留
+  - 腾讯混元：新增 **Hy4 Flash**（11/16 API、11/17 开放权重，220B / 12B 激活，1M，文本 + 图像；标准价 **¥0.5 / ¥0.02 / ¥2**，TokenHub 5 折至 11/30；AA 暂未收录）；开源页同步收录
+  - 新增厂商 **Thinking Machines**：**Inkling 2 Mini**（11/20，26.4B / 3.4B 激活循环 Transformer，1M，文本 + 图像，Apache 2.0，**$0.15 / $0.015 / $0.50**，AA **20**，32GB 内存可跑）；文本页与开源页同步收录
+  - 商汤：**SenseNova Loop-9B**（11/17，9B，32 层物理参数循环为 56 层计算，512K，Apache 2.0，4bit 权重约 4.9GB、部署 &lt;10GB）；开源页收录
+  - 美团：**LongCat-Video-Avatar 1.6**（11/15，13.6B，MIT，单图 + 音频驱动数字人，10 分钟+，约 24GB 显存）；开源页收录
+  - 音视频页（66 → 70 款，16 → 18 家）：新增 Google **Genie 4**（11/18 Project Genie、11/19 API，720p / 24fps 交互式世界模型，原生音频，单次 120s，$0.10/秒）、快手可灵 **Kling Image 4.0**（11/17，原生 8K，单 prompt 最多 10 张，$0.063/2K–$0.157/8K）、Microsoft AI **MAI Image 2.7 / 2.7 Flash**（11/17 公测，透明背景、2048×2048，约 $35 / $10 每千张）、HeyGen **Avatar 6 / Turbo**（11/17，照片 + 音频生成 2K 数字人，$0.10 / $0.05 每秒）
+  - 评分：AA v5.0.1 于 11/17–18 更新快照，现有条目主要分数与 11/14 一致（Fable 5.2 65、Carbon 60、Opus 5.5 59、GPT-6 Astra 57、GPT-6.1 Sol 55、Hydrogen 54、Kimi K3.1 Pro 46、DeepSeek 33、Hy4 35、GLM-5.3 32）；新增条目按新快照补分
+  - 价格勘误：MiniMax H3-Image 4K 官方限时 5 折仍有效，表中原写 ¥0.452 改为折后 **¥0.226/张**（原价 ¥0.452）
+  - 开源页（69 → 73 款，29 → 31 家）：新增 Hy4 Flash、Inkling 2 Mini、SenseNova Loop-9B、LongCat-Video-Avatar 1.6；组织数按页面实际计为 31 家
+  - 已核查但**暂不收录**：xAI Grok 4.8（仅软发布 / Bot 试用，未正式发布）、智谱 GLM-5.5（截至 11/18 未发布）、DeepSeek V4.1 Pro（传闻 11/12，官方 changelog 仍为 11/13 应用 API 套件）、百度 ERNIE 5.5 Flash 权重（计划 11/25 开源）、华为 CloudRobo-WM1.2（具身世界模型，偏机器人 / 仿真）、Gemini 4 Neon Cyber（仅 Fairwind）、GPT-6.2 Astra for Law（行业专用）
 - **2026-11-14**（本轮核查窗口 10/27–11/14）：
   - **评分口径切换至 AA Intelligence Index v5.0.1**：AA 于 10/27 发布 v5（9 项评测、四类各 25%，新增 FrontierCode 2.0 / Terminal-Bench-Science，HLE → HLE-Diamond，移除 GDPval-AA / SciCode / AA-LCR，60% 权重为私有测试集），11/3 小改为 v5.0.1（CritPt v2 重新评分）；全表分数统一替换为 v5.0.1 最高推理档分数，AA 未在 v5 下重测（或仅测低档）的模型改为留空（GPT-5.6 Sol、Grok 4.6、Kimi K3、Gemini 3.7 Flash / 3.1 Pro、Qwen3.7 系列、GLM-5.2、MiniMax M2.7、Hy3、LongCat-2.0、Step 3.7 Flash）；评分颜色分档调整为 ≥50 / 40–49 / 30–39 / &lt;30
   - **价格 / 规格勘误**：Claude Opus 5.5 $5 / $0.5 / $25 → **$4 / $0.20 / $20**（发布即为该价）；GPT-6 Sol $4 / $0.4 / $20 → **$2 / $0.20 / $10**；GPT-6 Luna $0.2 / $0.02 / $1.2 → **$0.10 / $0.01 / $0.50**（此前按 GPT-5.6 档位推算有误）；GPT-6.1 Sol / GPT-6 Sol / GPT-6 Luna / GPT-5.6 三款上下文改为 **1.05M / 128K**（官方模型页口径）
