@@ -202,7 +202,8 @@
     white-space: nowrap;
   }
   td.model { font-weight: 500; color: var(--text); }
-  td.price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.cap { color: var(--text2); min-width: 300px; }
+  td.price { font-variant-numeric: tabular-nums; min-width: 170px; max-width: 220px; }
   .price-cn { color: var(--orange); }
   .price-us { color: var(--accent2); }
   .price-free { color: var(--green); }
@@ -254,7 +255,7 @@
 <div class="header">
   <h1>🎬 2026 音视频大模型 API 清单</h1>
   <p>覆盖 18 家厂商 · 视频生成 / 图像生成 / 语音合成 / 语音识别 / 音乐创作</p>
-  <div class="update">数据更新于 2026 年 11 月 22 日 · 按官方定价页面 · 价格以原币种 / 美元显示</div>
+  <div class="update">数据更新于 2026 年 12 月 1 日 · 按官方定价页面 · 价格以原币种 / 美元显示</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link">🤖 文本模型</a>
     <a href="media.html" class="nav-link active">🎬 音视频模型</a>
@@ -302,12 +303,13 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：各厂商官方定价页面与 API 文档（核查截至 2026-11-22）；仅收录提供原厂 API 的音视频 / 图像模型</li>
+    <li>数据来源：各厂商官方定价页面与 API 文档（核查截至 2026-12-01）；仅收录提供原厂 API 的音视频 / 图像模型</li>
     <li>计费单位各不相同（按秒 / 张 / 千字符 / 小时 / token），跨模型比较请换算到同一任务；MiniMax H3-Image 4K 限时 5 折（官方页面仍有效），Gemini 3.8 Flash TTS 系列促销价至 12/31</li>
     <li>GPT-Image-2.6 token 单价与 2.5 相同，但 low / medium 质量单张消耗的 token 约为 2.5 的 4.2 / 3.3 倍；Gemini Omni 1.2 Flash 官方只公布 720p 价格，其余分辨率按 token 计费</li>
     <li>Genie 4 按流式输出秒计费（$17.50/1M video tokens），单次最长 120s；MAI Image 2.7 为 Microsoft Foundry 公测价，正式价可能调整；Kling Image 4.0 参考图另计 $0.003/张；HeyGen Avatar 6 Turbo 为 $0.05/秒</li>
     <li>可灵按“单位”计费（1 单位 ≈ ¥1）；SparkAudio 1.0 只提供 token 预付套餐，音频与 token 的换算比例官方未公布</li>
-    <li>暂不收录：腾讯混元 Hy Realtime（API 尚未开放）</li>
+    <li>MiniMax H3 系列另有扩展模型 H3-Max（768P ¥0.50/秒、480P ¥0.33/秒，偏多素材参考）与 768P→2K 再生成 ¥0.30/秒；Seedance 2.x 按 token 计费，表中元/秒为官方 16:9、5 秒、无输入视频示例折算；Hy3D 3.6 按积分计费，TokenHub 当前限时 8 折</li>
+    <li>暂不收录：腾讯混元 Hy Realtime（API 尚未开放）；豆包 Seed Audio 1.5（11/30 发布，火山方舟 API 计划 12/2 上线）</li>
   </ul>
 </div>
 
@@ -330,11 +332,11 @@ const media = [
     site: "https://platform.openai.com/docs/models/gpt-image-2", tag: "overseas"
   },
   {
-    vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-Live-1", type: "audio",
-    typeLabel: "🔊 全双工语音", cap: "单模型边听边说 · 可被打断 · 推理/工具委派给后端模型 · 支持电话场景",
+    vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-Live-1.1 / GPT-Live-1", type: "audio",
+    typeLabel: "🔊 全双工语音", cap: "单模型边听边说 · 可被打断 · 推理/工具委派给后端模型 · 支持电话场景 · 11/19 GPT-Live-1.1 上线 API：多语种口音一致性 / 字母数字识别提升 · 新增 Standby 待机",
     inSpec: "实时音频流 + 文本上下文", outSpec: "实时音频流 · 原生 ASR 转写与轮次检测",
-    outputPrice: "语音层 $0.05/分钟（按秒计费）· 后端模型与工具调用另计",
-    site: "https://platform.openai.com/docs/guides/live", tag: "overseas"
+    outputPrice: "活跃 $0.05/分钟 · Standby 待机 $0.02/分钟（WebRTC，按秒计费）· 后端模型与工具调用另计",
+    site: "https://developers.openai.com/api/docs/models/gpt-live-1.1", tag: "overseas"
   },
   {
     vendor: "OpenAI", vendorClass: "v-openai", model: "GPT-Realtime-1.5", type: "audio",
@@ -506,29 +508,36 @@ const media = [
   {
     vendor: "豆包", vendorClass: "v-doubao", model: "Seedance 2.5", type: "video",
     typeLabel: "🎥 视频", cap: "满血版 · 音画同步一镜生成最长 30s · 支持片段重拍 / 多素材参考 · 角色 场景 镜头一致性锁定",
-    inSpec: "文本/图片/视频/参考素材", outSpec: "720p/1080p · ≤30s",
-    outputPrice: "以火山引擎定价页为准",
-    site: "https://www.volcengine.com/docs/82379/1521309", tag: "cn"
+    inSpec: "文本/图片/视频/参考素材", outSpec: "480p/720p/1080p/4K · ≤30s",
+    outputPrice: "¥0.67/秒 (480p) · ¥1.51/秒 (720p) · ¥3.74/秒 (1080p) · ¥6.03/秒 (4K)（按 token 计费，官方 16:9 / 5 秒示例折算）",
+    site: "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing", tag: "cn"
   },
   {
-    vendor: "豆包", vendorClass: "v-doubao", model: "Seedance 2.0 Pro", type: "video",
+    vendor: "豆包", vendorClass: "v-doubao", model: "Seedance 2.5 Flash", type: "video",
+    typeLabel: "🎥 视频", cap: "11/15 API 上线 · 效果最接近旗舰 Seedance 2.5 · 速度约 2 倍 · 720p 较旗舰降价约 34%",
+    inSpec: "文本 / 图片（≤10）/ 视频（≤5）/ 音频（≤5）", outSpec: "480p / 720p · 4–30s · 24fps",
+    outputPrice: "¥0.44/秒 (480p) · ¥0.99/秒 (720p)（¥46/M token，官方 16:9 / 5 秒示例折算）",
+    site: "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-seedance-2-5-flash", tag: "cn"
+  },
+  {
+    vendor: "豆包", vendorClass: "v-doubao", model: "Seedance 2.0", type: "video",
     typeLabel: "🎥 视频", cap: "文/图生视频 · 影视级运镜",
-    inSpec: "文本/图片 prompt", outSpec: "720p/1080p · 5–12s",
-    outputPrice: "¥0.8/秒 (1080p)",
+    inSpec: "文本/图片 prompt", outSpec: "480p/720p/1080p/4K",
+    outputPrice: "¥0.46/秒 (480p) · ¥0.99/秒 (720p) · ¥2.48/秒 (1080p) · ¥5.05/秒 (4K)",
     site: "https://www.volcengine.com/docs/82379/1521309", tag: "cn"
   },
   {
     vendor: "豆包", vendorClass: "v-doubao", model: "Seedance 2.0 Fast", type: "video",
     typeLabel: "🎥 视频", cap: "快速生成 · 适合批量",
-    inSpec: "文本/图片 prompt", outSpec: "720p · 5–10s",
-    outputPrice: "¥0.32/秒",
+    inSpec: "文本/图片 prompt", outSpec: "480p / 720p",
+    outputPrice: "¥0.37/秒 (480p) · ¥0.80/秒 (720p)",
     site: "https://www.volcengine.com/docs/82379/1521309", tag: "cn"
   },
   {
     vendor: "豆包", vendorClass: "v-doubao", model: "Seedance 2.0 Mini", type: "video",
     typeLabel: "🎥 视频", cap: "极低门槛 · 720p 体验版",
-    inSpec: "文本 prompt", outSpec: "720p · 5s",
-    outputPrice: "¥0.18/秒",
+    inSpec: "文本 prompt", outSpec: "480p / 720p",
+    outputPrice: "¥0.23/秒 (480p) · ¥0.50/秒 (720p)",
     site: "https://www.volcengine.com/docs/82379/1521309", tag: "cn"
   },
   {
@@ -558,6 +567,13 @@ const media = [
     inSpec: "文本/音频流", outSpec: "实时音频流",
     outputPrice: "音频输入 ¥0.0001/秒 · 输出 ¥0.0002/秒",
     site: "https://www.volcengine.com/docs/82379/1398927", tag: "cn"
+  },
+  {
+    vendor: "豆包", vendorClass: "v-doubao", model: "SeedRealtime 1.0（实时音视频通话）", type: "audio",
+    typeLabel: "🎙️ 实时音视频", cap: "11/19 API 全量上线 · 端到端音视频实时通话，边看边听边说 · 持续感知画面并主动开口提醒 · 抗旁人闲聊 / 背景噪声",
+    inSpec: "实时音频流 + 摄像头 / 屏幕帧（≤2fps）/ 图片", outSpec: "实时语音",
+    outputPrice: "语音通话 ¥0.2/分钟 · 视频通话 ¥0.4/分钟（含语音）· 资源包低至 ¥0.18/分钟",
+    site: "https://docs.volcengine.com/docs/doubao-voice/billing-instructions?lang=zh", tag: "cn"
   },
   {
     vendor: "豆包", vendorClass: "v-doubao", model: "Doubao 录音文件识别 2.0", type: "asr",
@@ -610,6 +626,13 @@ const media = [
     outputPrice: "¥0.0005/秒",
     site: "https://bailian.console.aliyun.com/?tab=model#/model-market", tag: "cn"
   },
+  {
+    vendor: "通义千问", vendorClass: "v-qwen", model: "qwen-audio-3.1-live", type: "audio",
+    typeLabel: "🔊 全双工语音", cap: "11/23 上线百炼 · 实时双工语音 · 应用或后台模型处理任务时前台持续对话并播报进度 · Client / Responses 两种模式 · 函数调用",
+    inSpec: "实时音频流 + 文本", outSpec: "实时音频 + 文本",
+    outputPrice: "¥0.00333/秒（约 ¥0.20/分钟，北京）· 新加坡 ¥0.005177/秒 · 单次至少 3 秒 · 后台模型 token 另计",
+    site: "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-live", tag: "cn"
+  },
 
   /* ── 智谱 GLM ── */
   {
@@ -637,9 +660,23 @@ const media = [
   /* ── MiniMax ── */
   {
     vendor: "MiniMax", vendorClass: "v-minimax", model: "Hailuo-03 (H3)", type: "video",
-    typeLabel: "🎥 视频", cap: "文/图生视频 · 2K 输出 · SOTA 物理",
-    inSpec: "文本/图片 prompt (≤7000字)", outSpec: "1080p/2K · 4–15s",
-    outputPrice: "¥0.8/秒 (1080p) · ¥1.2/秒 (2K)",
+    typeLabel: "🎥 视频", cap: "文/图生视频 · 2K 输出 · SOTA 物理 · 11/24 H3 Family 发布",
+    inSpec: "文本/图片 prompt (≤7000字)", outSpec: "768P / 2K · 4–15s",
+    outputPrice: "¥0.50/秒 (768P) · ¥0.80/秒 (2K) · 输入图前 5 张免费、超出 ¥0.20/张",
+    site: "https://platform.minimaxi.com/docs/api-reference/video-generation-v2-create", tag: "cn"
+  },
+  {
+    vendor: "MiniMax", vendorClass: "v-minimax", model: "MiniMax H3-Highspeed", type: "video",
+    typeLabel: "🎥 视频", cap: "11/24 H3 Family · 兼顾质量与速度 · 5 秒视频平均约 11 秒生成 · 文生 / 图生 / 首尾帧 / 多模态参考",
+    inSpec: "文本 / 图片 / 视频 / 音频参考", outSpec: "480P / 768P · 4–15s",
+    outputPrice: "¥0.26/秒 (480P) · ¥0.40/秒 (768P) · 输入图超出 5 张 ¥0.20/张",
+    site: "https://platform.minimaxi.com/docs/api-reference/video-generation-v2-create", tag: "cn"
+  },
+  {
+    vendor: "MiniMax", vendorClass: "v-minimax", model: "MiniMax H3-Lite", type: "video",
+    typeLabel: "🎥 视频", cap: "11/24 H3 Family · 低成本批量 / 创意试错 · 5 秒 768P 约 8 秒生成",
+    inSpec: "文本 / 首尾帧图 / 多模态参考", outSpec: "480P / 768P · 4–15s",
+    outputPrice: "¥0.16/秒 (480P) · ¥0.26/秒 (768P) · 输入图超出 5 张 ¥0.13/张",
     site: "https://platform.minimaxi.com/docs/api-reference/video-generation-v2-create", tag: "cn"
   },
   {
@@ -685,6 +722,13 @@ const media = [
     inSpec: "文本/图片 prompt", outSpec: "≤2048×2048",
     outputPrice: "输入 ¥6/MTok · 输出 ¥24/MTok",
     site: "https://www.sensenova.cn", tag: "cn"
+  },
+  {
+    vendor: "商汤 SenseNova", vendorClass: "v-sensenova", model: "SenseNova U1.6 Lite", type: "image",
+    typeLabel: "🖼️ 图像", cap: "11/24 发布 · 理解生成统一 · 原生图像自修正（出图后对照 prompt 修正文字错误）· 美学较 U1.5 Lite 提升约 10% · 8B 版已开源",
+    inSpec: "文本 / 参考图", outSpec: "以 Token Plan 工作台为准",
+    outputPrice: "Token Plan 注册用户限时免费体验 · 按量价未公布",
+    site: "https://platform.sensenova.cn/docs", tag: "cn"
   },
 
   /* ── 阶跃星辰 ── */
@@ -773,9 +817,9 @@ const media = [
   /* ── 快手可灵 ── */
   {
     vendor: "快手可灵", vendorClass: "v-kling", model: "Kling 4.0", type: "video",
-    typeLabel: "🎥 视频", cap: "大幅运动与复杂运镜更稳 · 单次原生最长 30 秒 · 成片自带音轨 · Omni Reference 最多 15 个参考素材",
-    inSpec: "文本 / 首帧图 / 参考素材 / 视频（编辑）", outSpec: "720p / 1080p · 3–30s · 16:9 / 9:16 / 1:1 / 21:9",
-    outputPrice: "¥1.0/秒 (720p) · ¥1.5/秒 (1080p) · 含输入视频 ¥0.6 / ¥0.9/秒",
+    typeLabel: "🎥 视频", cap: "大幅运动与复杂运镜更稳 · 单次原生最长 30 秒 · 成片自带音轨 · Omni Reference 最多 15 个参考素材 · 11/19 新增 4K 与 HDR 输出",
+    inSpec: "文本 / 首帧图 / 参考素材 / 视频（编辑）", outSpec: "720p / 1080p / 4K（1080p / 4K 可选 HDR）· 3–30s · 16:9 / 9:16 / 1:1 / 21:9",
+    outputPrice: "¥1.0/秒 (720p) · ¥1.5/秒 (1080p) · ¥3.5/秒 (4K) · 含输入视频 ¥0.6 / ¥0.9 / ¥2.1/秒 · HDR 另加 ¥0.3 (1080p) / ¥0.5 (4K)/秒",
     site: "https://klingai.com", tag: "cn"
   },
   {
@@ -818,11 +862,11 @@ const media = [
     site: "https://console.cloud.tencent.com/tokenhub/models/detail?modelId=hy-image-v3.0", tag: "cn"
   },
   {
-    vendor: "腾讯混元", vendorClass: "v-tencent", model: "Tencent HY 3D 3.1", type: "image",
-    typeLabel: "🖼️ 3D", cap: "文/图生 3D 模型",
-    inSpec: "文本/2D 图", outSpec: "GLB/USDZ ≤4K 纹理",
-    outputPrice: "¥0.5/模型",
-    site: "https://console.cloud.tencent.com/tokenhub/models/detail?modelId=hy-3d-3.1", tag: "cn"
+    vendor: "腾讯混元", vendorClass: "v-tencent", model: "Hy3D 3.6", type: "image",
+    typeLabel: "🖼️ 3D", cap: "11/27 发布 · 专业级高模几何 + PBR 材质贴图 · 最高 200 万面水密网格 · 8K 贴图 · 角色 / 服装 / 复杂道具",
+    inSpec: "文本 / 参考图", outSpec: "带 PBR 贴图的 3D 网格",
+    outputPrice: "25–75 积分/次（¥0.12/积分，约 ¥3–9/次）",
+    site: "https://cloud.tencent.com/product/tokenhub", tag: "cn"
   },
   {
     vendor: "腾讯混元", vendorClass: "v-tencent", model: "混元语音合成 TTS", type: "tts",
@@ -890,7 +934,7 @@ function render() {
       <td class="vendor"><span class="vendor-tag ${m.vendorClass}">${m.vendor}</span></td>
       <td class="model">${m.model === '—' ? '<span style="color:var(--text2)">—</span>' : m.model}</td>
       <td><span class="type-badge type-${m.type}">${m.typeLabel}</span></td>
-      <td style="color:var(--text2)">${m.cap}</td>
+      <td class="cap">${m.cap}</td>
       <td style="font-size:.8rem">${m.inSpec}</td>
       <td style="font-size:.8rem">${m.outSpec}</td>
       <td class="price ${priceClass(m.outputPrice)}" style="font-weight:600">${m.outputPrice}</td>

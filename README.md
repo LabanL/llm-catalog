@@ -1,11 +1,11 @@
 # 🤖 2026 大模型 API 清单
 
-实时对比 21 家厂商、74 款主流大模型的 API 定价、上下文窗口、多模态能力与综合评分。
+实时对比 21 家厂商、68 款主流大模型的 API 定价、上下文窗口、多模态能力与综合评分。
 
 本仓库包含三份数据清单：
-- **[`index.html`](./index.html)** — 文本大模型（对话/推理/代码）：21 家厂商，74 款模型
-- **[`media.html`](./media.html)** — 音视频大模型（视频/图像/TTS/ASR/音乐）：18 家厂商，70 款模型
-- **[`open-source.html`](./open-source.html)** — 主流开源大模型（开放权重/可私有化部署）：31 家组织，73 款模型
+- **[`index.html`](./index.html)** — 文本大模型（对话/推理/代码）：21 家厂商，68 款模型
+- **[`media.html`](./media.html)** — 音视频大模型（视频/图像/TTS/ASR/音乐）：18 家厂商，76 款模型
+- **[`open-source.html`](./open-source.html)** — 主流开源大模型（开放权重/可私有化部署）：32 家组织，77 款模型
 
 🔗 **在线访问**：https://labanl.github.io/llm-catalog/
 
@@ -24,7 +24,7 @@
 | 缓存命中价格 | Prompt Cache 折扣价 |
 | 输出价格 | 每百万 token |
 | 多模态 | 支持的输入类型（文本/图片/音频/视频） |
-| 评分 | Artificial Analysis Intelligence Index v5.0.1（2026-11-14 快照、11/22 复核，全表统一口径，取各模型最高推理强度档） |
+| 评分 | Artificial Analysis Intelligence Index v5.0.2（2026-11-24 发布、11/28 快照、12/01 复核，全表统一口径，取各模型最高推理强度档） |
 | 官网地址 | 各厂商官方定价页面 |
 
 ### 音视频模型 (media.html)
@@ -44,7 +44,7 @@
 
 | 字段 | 说明 |
 |------|------|
-| 组织 / 厂商 | Meta / OpenAI / Google / Mistral / DeepSeek / 阿里通义 / 智谱 / 月之暗面 / MiniMax / 腾讯混元 / 百度文心 / 小米 / 阶跃星辰 / 美团 / 商汤 / 讯飞星火 / 面壁 / 上海 AI Lab / 微软 / NVIDIA / Thinking Machines / IBM / xAI 等 |
+| 组织 / 厂商 | Meta / OpenAI / Google / Mistral / DeepSeek / 阿里通义 / 智谱 / 月之暗面 / MiniMax / 腾讯混元 / 百度文心 / 小米 / 阶跃星辰 / 美团 / 商汤 / 讯飞星火 / 面壁 / 上海 AI Lab / 微软 / NVIDIA / Thinking Machines / IBM / Agnes AI / xAI 等 |
 | 模型 | 含版本与规模标识 |
 | 类别 | 💬 文本/推理 · 🌟 全模态 · 👁️ 视觉语言 · 🎥 视频生成 · 🖼️ 图像/3D 生成 · 💻 代码/Agent |
 | 参数量 | 总参数 / MoE 激活参数 |
@@ -65,11 +65,34 @@
 ## 📊 数据来源
 
 - 定价数据：各厂商官方定价页面
-- 评分数据：[Artificial Analysis](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) Intelligence Index **v5.0.1**（2026-11-14 快照、11/22 复核，全表统一口径，取各模型最高推理强度档 max / xhigh / high；v5 与此前 v4.3.2 分数不可直接比较）
+- 评分数据：[Artificial Analysis](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) Intelligence Index **v5.0.2**（2026-11-24 发布、11/28 快照、12/01 复核，全表统一口径，取各模型最高推理强度档 max / xhigh / high；v5 与此前 v4.3.2 分数不可直接比较）
 - 多模态能力：各厂商官方文档
 - 开源模型：各组织官方模型卡与仓库 README（协议与参数以官方为准）
 
 ## 🗓️ 更新记录
+
+- **2026-12-01**（本轮核查窗口 11/22–12/01）：
+  - **评分口径升级至 AA Intelligence Index v5.0.2**（11/24 发布：Terminal-Bench 4.0 → 4.1，同 66 题换用新判分器；FrontierCode 2.0 用新版轨迹扫描器重新判分；9 项评测与权重不变）。按 11/28 快照、12/01 复核，分数变动：Gemini 4 Neon 61 → **62**（与 GPT-6.2 Astra 并列第 2）、Gemini 4 Argon 50 → **51**、Kimi K3.1 Pro 46 → **47**、Claude Haiku 5.5 36 → **37**、Claude Fable 5.1 50 → **49**、DeepSeek V4.1 Flash 1017 33 → **32**、Qwen3.8 Flash（取 Flash-Next）29 → **28**；新补分 Grok 4.6 **31**（xhigh）、ERNIE 5.5 Flash Preview **31**；其余条目分数不变（Fable 5.2 65 仍居首）
+  - 文本页（74 → 68 款，21 家不变）：
+    - 阶跃星辰：**Step 5 Preview → Step 5 正式版**（11/30 上线 API、12/1 官宣，`step-5`，1M / 64K，文本 + 图像 + 视频输入，与 Preview 同价 **¥7 / ¥0.70 缓存 / ¥20**；推理强度扩至 low–max 五档；AA **40**（Preview 29），单任务输出 token 降 53%；即此前 Qoder / OpenCode 上的匿名模型 HungerG；正式版暂未开放权重）
+    - Thinking Machines：补录 **Inkling 2 Small**（11/5 发布、11/12 Apache 2.0 开放权重，594B MoE / 17B 激活，1M，文本 + 图像，Tinker Serverless 推理 **$0.30 / $0.03 / $1.00**，AA **31**）
+    - Agnes AI：补录 **Agnes 2.5 Pro Theta**（11/7 API、11/15 Apache 2.0 开放权重，187.8B MoE，文本 + 图像，**$0.10 / $0.01 / $0.30**，AA **24**）
+    - 移除 **Gemini 3.7 Flash**（已从 AI Studio 下架，`gemini-3.7-flash` 请求自动路由至 Gemini 3.8 Flash）
+    - 移除 **GPT-5.6 Sol / Terra / Luna**（旧代模型精简，OpenAI 文本系列保留 GPT-6 / 6.1 / 6.2；OpenAI 计划 12/23 起将 GPT-5.6 Sol / Terra 移出 ChatGPT，API 暂不受影响）
+    - 移除旧代模型 **Qwen3.7 Plus / Qwen3.7 Max**（通义保留 Qwen4-Max 与 Qwen3.8 系列）、**Gemini 3.1 Pro**（Google 保留 Gemini 4 / 3.8 系列）、**Step 3.5 Flash**（阶跃保留 Step 5 与 Step 3.7 Flash）
+  - **限时价 11/30 到期，恢复标准价**：Gemini 4 Carbon / Argon **$2 / $0.10 / $10 → $4 / $0.20 / $20**；ERNIE 5.5 Flash Preview 5 折结束 **¥1 / ¥0.1 / ¥4 → ¥2 / ¥0.2 / ¥8**（高峰价）；Hy4 Flash TokenHub 5 折结束（表中本就为标准价 ¥0.5 / ¥0.02 / ¥2）
+  - 价格 / 规格勘误：**Doubao Seed 2.1 Lite** 对照火山方舟价格页（11/30）由 256K / 128K、¥0.6 / ¥0.12 / ¥3.6（实为 Seed 2.0 Lite 档位）改为 **1M / 256K、¥0.8 / ¥0.16 / ¥2.7**
+  - 音视频页（70 → 76 款，18 家不变）：
+    - MiniMax：**H3 Family**（11/24）新增 **H3-Highspeed**（768P ¥0.40/秒、480P ¥0.26/秒）、**H3-Lite**（768P ¥0.26/秒、480P ¥0.16/秒）；H3 价格勘误为 **768P ¥0.50/秒 · 2K ¥0.80/秒**（原写 1080p ¥0.8 / 2K ¥1.2）
+    - 通义千问：新增 **qwen-audio-3.1-live**（11/23，实时双工语音，后台处理任务时前台持续对话，**¥0.00333/秒**（北京））
+    - 豆包：新增 **SeedRealtime 1.0**（11/19 API 全量上线，音视频实时通话，语音 **¥0.2/分钟**、视频 **¥0.4/分钟**）与 **Seedance 2.5 Flash**（11/15 API，480p ¥0.44/秒、720p ¥0.99/秒）；Seedance 2.5 补齐价格（720p ¥1.51/秒 · 1080p ¥3.74/秒 · 4K ¥6.03/秒）；Seedance 2.0 系列按官方 token 价示例更正（“2.0 Pro”更名为 Seedance 2.0：720p ¥0.99/秒 · 1080p ¥2.48/秒；fast 720p ¥0.80/秒；mini 720p ¥0.50/秒）
+    - 腾讯混元：**Hy3D 3.6**（11/27 上线 TokenHub，高模几何 + PBR 材质，25–75 积分/次 ≈ ¥3–9）取代 HY 3D 3.1
+    - 商汤：新增 **SenseNova U1.6 Lite**（11/24，原生图像自修正，Token Plan 限时免费，按量价未公布）
+    - OpenAI：GPT-Live-1 条目更新为 **GPT-Live-1.1 / 1**（1.1 于 11/19 上线 API，新增 Standby 待机档 $0.02/分钟）
+    - 快手可灵：Kling 4.0 于 11/19 新增 **4K**（¥3.5/秒）与 **HDR**（1080p +¥0.3/秒、4K +¥0.5/秒）
+  - 开源页（73 → 77 款，31 → 32 家）：新增 **ERNIE-5.5-Flash-Preview**（11/23 提前开放，280B-A14B，1M，Apache 2.0，FP4 专家 + DSpark）、**Inkling 2 Small**、**SenseNova U1.6 8B**（Apache 2.0）、**Agnes 2.5 Pro Theta**（新增组织 Agnes AI）
+  - 已核查但**暂不收录**：智谱 **GLM-5.4**（11/23 发布，首个 Loop Transformer 旗舰，1M / 128K，仅向 GLM Coding Plan 开放，按量 API 与权重待安全评估后开放）、xAI **Grok 4.8**（截至 11/30 仍未正式发布）、豆包 **Seed Audio 1.5**（11/30 发布，火山方舟 API 计划 12/2 上线）、OpenAI **Healthcare 模型配置**（11/24，行业专用）、Mistral **Clipstral**（11/30，多模态向量模型）、腾讯 **Hy MT3**（11/24，翻译专用）、Qwen4 小尺寸开源权重（截至 11/30 未发布）
+  - 其余厂商：Anthropic（宣布下一代模型预训练推迟至 1 月）、DeepSeek、月之暗面、MiniMax 文本、小米、美团、讯飞星火、Meta、Google 文本本窗口内无新模型
 
 - **2026-11-22**（本轮核查窗口 11/14–11/22）：
   - 文本页（68 → 74 款，20 → 21 家）：新增 **GPT-6.2 Astra / GPT-6.2 Sol**、**Gemini 4 Neon**、**Qwen4-Max**、**Hy4 Flash**、**Inkling 2 Mini**

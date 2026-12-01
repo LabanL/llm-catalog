@@ -86,6 +86,7 @@
   .v-kunlun   { background: rgba(6,182,212,.15);  color: #22d3ee; }
   .v-thinkingmachines { background: rgba(20,184,166,.15); color: #2dd4bf; }
   .v-sensenova{ background: rgba(0,200,160,.15); color: #2dd4bf; }
+  .v-agnes    { background: rgba(236,72,153,.15); color: #f472b6; }
 
   /* 类别徽标 */
   .cat-badge {
@@ -284,7 +285,7 @@
 <div class="header">
   <h1>📦 2026 主流开源大模型清单</h1>
   <p>开放权重 · 可私有化部署 · 覆盖文本 / 多模态 / 视觉生成 / 语音</p>
-  <div class="update">数据更新于 2026 年 11 月 22 日 · 显存为常见推理配置估算 · 以官方仓库为准</div>
+  <div class="update">数据更新于 2026 年 12 月 1 日 · 显存为常见推理配置估算 · 以官方仓库为准</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link">🤖 文本模型 API</a>
     <a href="media.html" class="nav-link">🎬 音视频模型 API</a>
@@ -347,10 +348,10 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：各组织官方仓库（Hugging Face / GitHub / ModelScope）与模型卡公开信息（核查截至 2026-11-22）</li>
+    <li>数据来源：各组织官方仓库（Hugging Face / GitHub / ModelScope）与模型卡公开信息（核查截至 2026-12-01）</li>
     <li>「部署门槛」为社区常见推理精度（BF16 / FP8 / INT4 量化）下的显存估算，仅作选型参考</li>
     <li>标注「可商用」以官方许可证为准，Llama / Gemma / 自定义许可通常附带月活、营收或署名等附加条款，商用前请阅读原文</li>
-    <li>暂不收录：腾讯 Hy4 正式版权重仍未发布（表中为 preview 权重）；百度 ERNIE 5.5 Flash 权重计划 11/25 开源；Qwen4 系列小尺寸开源权重尚未发布</li>
+    <li>暂不收录：腾讯 Hy4 正式版权重仍未发布（表中为 preview 权重）；Qwen4 系列小尺寸开源权重截至 11/30 仍未发布；智谱 GLM-5.4 权重待安全加固后开源；阶跃 Step 5 正式版暂为闭源（表中保留 Step 5 Preview 权重）；Mistral Clipstral（多模态向量模型）、腾讯 Hy MT3（翻译专用）等专用模型未单列</li>
   </ul>
 </div>
 
@@ -447,7 +448,7 @@ const models = [
     params:"1.05T MoE (49B 激活)", paramsNum:1050, active:"49B", arch:"moe",
     ctx:"1M", ctxNum:1000, license:"Mistral Ecosystem Open-Weight（修改版 MIT，对外 MaaS 需商业授权）", licClass:"perm",
     vram:"FP8 约 1.1TB · 16×H100；NVFP4 约 0.6TB · 8×H200", deployNum:1280,
-    feat:"10/29 开放权重（v26.10，代号 Le Chonk）：+1.6B 视觉编码器，160+ 语种，AA v5.0.1 26 分为欧美开源最高；官方提供 FP8 / NVFP4 两版权重，推荐 vLLM / SGLang", tag:"overseas",
+    feat:"10/29 开放权重（v26.10，代号 Le Chonk）：+1.6B 视觉编码器，160+ 语种，AA v5.0.2 26 分为欧美开源最高；官方提供 FP8 / NVFP4 两版权重，推荐 vLLM / SGLang", tag:"overseas",
     links:[{t:"🤗 HF", u:"https://huggingface.co/mistralai"},{t:"📖 Docs", u:"https://docs.mistral.ai/models/mistral-large-4-0"}]
   },
   {
@@ -485,12 +486,30 @@ const models = [
 
   /* ─────────── 海外 · Thinking Machines ─────────── */
   {
+    vendor:"Thinking Machines", vendorClass:"v-thinkingmachines", model:"Inkling 2 Small", cat:"vlm", catLabel:"👁️ 视觉语言",
+    params:"594B MoE (17B 激活)", paramsNum:594, active:"17B", arch:"moe",
+    ctx:"1M", ctxNum:1000, license:"Apache 2.0", licClass:"open",
+    vram:"NVFP4 ≥500GB（2×B300 / 4×H200）；MXFP8 ≥800GB（4×B300 / 8×H200）", deployNum:500,
+    feat:"11/5 发布、11/12 开放权重：第二代 Inkling 首款，全程 NVFP4 训练，文本 + 图像、可变推理强度；AA v5.0.2 31 分；Tinker API $0.30 / $1.00，另上架 Together / Fireworks / Cloudflare 等", tag:"overseas",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/thinkingmachines/Inkling-2-Small"},{t:"🏠 官网", u:"https://thinkingmachines.ai/news/inkling-2-small/"}]
+  },
+  {
     vendor:"Thinking Machines", vendorClass:"v-thinkingmachines", model:"Inkling 2 Mini", cat:"vlm", catLabel:"👁️ 视觉语言",
     params:"26.4B MoE (3.4B 激活)", paramsNum:26, active:"3.4B", arch:"moe",
     ctx:"1M", ctxNum:1000, license:"Apache 2.0", licClass:"open",
     vram:"32GB 内存/显存（约 20GB 权重）", deployNum:32,
     feat:"11/20 发布：循环 Transformer，26.4B 总参数 / 3.4B 激活（循环 3 次计算等效 5.4B），文本 + 图像，MacBook / DGX Spark 可跑；AA 智能指数 20，官方 API $0.15 / $0.50", tag:"overseas",
     links:[{t:"🤗 HF", u:"https://huggingface.co/thinkingmachines/Inkling-2-Mini"},{t:"🏠 官网", u:"https://thinkingmachines.ai"}]
+  },
+
+  /* ─────────── 海外 · Agnes AI ─────────── */
+  {
+    vendor:"Agnes AI", vendorClass:"v-agnes", model:"Agnes 2.5 Pro Theta", cat:"vlm", catLabel:"👁️ 视觉语言",
+    params:"187.8B MoE（512 专家 · top-10）", paramsNum:188, active:"—", arch:"moe",
+    ctx:"256K（API 1M）", ctxNum:256, license:"Apache 2.0", licClass:"open",
+    vram:"4×H200 起（BF16 权重约 350GiB）", deployNum:564,
+    feat:"11/7 上线 API、11/15 开放 BF16 权重：多模态 MoE，文本 + 图像 / 视频帧输入，需 trust_remote_code；官方 API $0.10 / $0.30，AA v5.0.2 24 分", tag:"overseas",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/Agnes-AI/Agnes-2.5-Pro-Theta"},{t:"🏠 官网", u:"https://agnes-ai.com"}]
   },
 
   /* ─────────── 海外 · 其他 ─────────── */
@@ -747,7 +766,7 @@ const models = [
     params:"2.8T MoE (104B 激活)", paramsNum:2800, active:"104B", arch:"moe",
     ctx:"1M", ctxNum:1000, license:"Kimi K3.1-Pro License（MIT 措辞；MaaS 年营收 > $2000 万需另签协议）", licClass:"perm",
     vram:"32×H100 以上集群", deployNum:3000,
-    feat:"11/4 开放权重：K3 的大规模后训练版，原生多模态，AA v5.0.1 46 分为开源权重第一，Terminal-Bench 4.0 67% 居 AA 子项榜首；月活 > 1 亿或月营收 > $2000 万的产品需显著标注模型名", tag:"cn",
+    feat:"11/4 开放权重：K3 的大规模后训练版，原生多模态，AA v5.0.2 47 分为开源权重第一，Terminal-Bench 4.0 67% 居 AA 子项榜首；月活 > 1 亿或月营收 > $2000 万的产品需显著标注模型名", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/moonshotai/Kimi-K3.1-Pro"}]
   },
   {
@@ -851,6 +870,14 @@ const models = [
 
   /* ─────────── 国产 · 百度 / 小米 / 阶跃 / 美团 / 讯飞 / 其他 ─────────── */
   {
+    vendor:"百度 (文心)", vendorClass:"v-baidu", model:"ERNIE-5.5-Flash-Preview", cat:"text", catLabel:"💬 文本/推理",
+    params:"280B MoE (14B 激活)", paramsNum:280, active:"14B", arch:"moe",
+    ctx:"1M", ctxNum:1000, license:"Apache 2.0", licClass:"open",
+    vram:"4 卡 TP（官方 SGLang 示例，FP8 + FP4 专家权重需 FP4 内核）；另有 FP8 / BF16 版", deployNum:320,
+    feat:"11/23 开放权重（早于承诺的 11/25）：千帆 API 同款后训练检查点，1M 上下文，路由专家 W4A8 量化感知训练 + DSpark 投机解码；纯文本，AA v5.0.2 31 分；11/5 发布的 Base 版另采用 ERNIE 5.5 Flash Base 许可", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"},{t:"🐙 GitHub", u:"https://github.com/baidu/vLLM-ERNIE"}]
+  },
+  {
     vendor:"百度 (文心)", vendorClass:"v-baidu", model:"ERNIE-4.5-300B-A47B", cat:"text", catLabel:"💬 文本/推理",
     params:"300B MoE (47B 激活)", paramsNum:300, active:"47B", arch:"moe",
     ctx:"128K", ctxNum:128, license:"Apache 2.0", licClass:"open",
@@ -921,6 +948,14 @@ const models = [
     vram:"单卡 10GB（4bit）/ 15GB（256K 长上下文）", deployNum:10,
     feat:"11/17 发布：Loop 结构复用中间层，4bit 权重约 4.9GB，官方称约 9B 参数达到 Qwen3.8-27B 级别 Agent / 数据分析表现", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/sensenova/SenseNova-Loop-9B"},{t:"🐙 GitHub", u:"https://github.com/OpenSenseNova/SenseNova-Loop"}]
+  },
+  {
+    vendor:"商汤 SenseNova", vendorClass:"v-sensenova", model:"SenseNova U1.6 8B (MoT)", cat:"image", catLabel:"🖼️ 图像生成",
+    params:"8B（理解生成统一 MoT）", paramsNum:8, active:"8B", arch:"dense",
+    ctx:"—", ctxNum:0, license:"Apache 2.0", licClass:"open",
+    vram:"单卡约 16GB（BF16 估算）；另有 GGUF 与 4 / 8 步 LoRA 加速版", deployNum:16,
+    feat:"11/24 发布并开源：U 系列理解生成统一范式，首次在 8B 开源版带来原生图像自修正（出图后对照 prompt 修正文字错误）；文生图 / 图像编辑，已上线 ComfyUI；API 版 U1.6 Lite 经 Token Plan 限时免费", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT"},{t:"🐙 GitHub", u:"https://github.com/OpenSenseNova/SenseNova-U1"}]
   },
   {
     vendor:"昆仑万维", vendorClass:"v-kunlun", model:"Matrix-Game 4.0", cat:"video", catLabel:"🎥 视频生成",
