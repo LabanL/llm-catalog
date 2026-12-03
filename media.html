@@ -255,7 +255,7 @@
 <div class="header">
   <h1>🎬 2026 音视频大模型 API 清单</h1>
   <p>覆盖 18 家厂商 · 视频生成 / 图像生成 / 语音合成 / 语音识别 / 音乐创作</p>
-  <div class="update">数据更新于 2026 年 12 月 1 日 · 按官方定价页面 · 价格以原币种 / 美元显示</div>
+  <div class="update">数据更新于 2026 年 12 月 3 日 · 按官方定价页面 · 价格以原币种 / 美元显示</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link">🤖 文本模型</a>
     <a href="media.html" class="nav-link active">🎬 音视频模型</a>
@@ -303,13 +303,14 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：各厂商官方定价页面与 API 文档（核查截至 2026-12-01）；仅收录提供原厂 API 的音视频 / 图像模型</li>
+    <li>数据来源：各厂商官方定价页面与 API 文档（核查截至 2026-12-03）；仅收录提供原厂 API 的音视频 / 图像模型</li>
     <li>计费单位各不相同（按秒 / 张 / 千字符 / 小时 / token），跨模型比较请换算到同一任务；MiniMax H3-Image 4K 限时 5 折（官方页面仍有效），Gemini 3.8 Flash TTS 系列促销价至 12/31</li>
     <li>GPT-Image-2.6 token 单价与 2.5 相同，但 low / medium 质量单张消耗的 token 约为 2.5 的 4.2 / 3.3 倍；Gemini Omni 1.2 Flash 官方只公布 720p 价格，其余分辨率按 token 计费</li>
     <li>Genie 4 按流式输出秒计费（$17.50/1M video tokens），单次最长 120s；MAI Image 2.7 为 Microsoft Foundry 公测价，正式价可能调整；Kling Image 4.0 参考图另计 $0.003/张；HeyGen Avatar 6 Turbo 为 $0.05/秒</li>
     <li>可灵按“单位”计费（1 单位 ≈ ¥1）；SparkAudio 1.0 只提供 token 预付套餐，音频与 token 的换算比例官方未公布</li>
     <li>MiniMax H3 系列另有扩展模型 H3-Max（768P ¥0.50/秒、480P ¥0.33/秒，偏多素材参考）与 768P→2K 再生成 ¥0.30/秒；Seedance 2.x 按 token 计费，表中元/秒为官方 16:9、5 秒、无输入视频示例折算；Hy3D 3.6 按积分计费，TokenHub 当前限时 8 折</li>
-    <li>暂不收录：腾讯混元 Hy Realtime（API 尚未开放）；豆包 Seed Audio 1.5（11/30 发布，火山方舟 API 计划 12/2 上线）</li>
+    <li>Seed Audio 1.5 于 12/2 上线火山方舟（文生音频 ¥1/分钟、参考视频生音频 ¥6/分钟）；Seed TTS 3.0 于 12/1 开放 API（¥1.5/万字符，汉字按 2 字符计），表中均为后付费价</li>
+    <li>暂不收录：腾讯混元 Hy Realtime（API 尚未开放）</li>
   </ul>
 </div>
 
@@ -562,6 +563,14 @@ const media = [
     site: "https://www.volcengine.com/docs/82379/1099475", tag: "cn"
   },
   {
+    vendor: "豆包", vendorClass: "v-doubao", model: "Doubao Seed TTS 3.0", type: "tts",
+    typeLabel: "🔊 TTS", cap: "12/1 发布 · 80+ 情感控制标签 / 1000+ 官方音色 / 100+ 语言与 17 种中文方言 · 声音复刻 + 文字/图片音色设计 · 即梦 / 剪映已接入",
+    inSpec: "文本 · 参考音频（复刻）· 文字或角色图（音色设计）",
+    outSpec: "MP3 / WAV / PCM · HTTP 单向流式 / WebSocket 双向流式",
+    outputPrice: "¥1.5/万字符（后付费，汉字按 2 字符计）· 资源包 ¥1.32–1.47/万字符 · 国际 $20/百万字符",
+    site: "https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro?lang=zh", tag: "cn"
+  },
+  {
     vendor: "豆包", vendorClass: "v-doubao", model: "Doubao 实时语音交互", type: "audio",
     typeLabel: "🔊 实时语音", cap: "端到端对话 · 工具调用",
     inSpec: "文本/音频流", outSpec: "实时音频流",
@@ -574,6 +583,14 @@ const media = [
     inSpec: "实时音频流 + 摄像头 / 屏幕帧（≤2fps）/ 图片", outSpec: "实时语音",
     outputPrice: "语音通话 ¥0.2/分钟 · 视频通话 ¥0.4/分钟（含语音）· 资源包低至 ¥0.18/分钟",
     site: "https://docs.volcengine.com/docs/doubao-voice/billing-instructions?lang=zh", tag: "cn"
+  },
+  {
+    vendor: "豆包", vendorClass: "v-doubao", model: "Doubao Seed Audio 1.5", type: "audio",
+    typeLabel: "🎵 音频生成", cap: "12/2 火山方舟 API · 文生音频 / 音频+视频+图片参考生音频 · 音频分轨最多 6 轨 · 视频翻配 30+ 语种 · 单次最长 6 分钟",
+    inSpec: "文本 prompt · 参考音频（≤6 段 / 180 秒）· 参考图 1 张 · 参考视频 1 段（图不能与音频或视频同时传入）",
+    outSpec: "音频（≤6 分钟）· 视频翻配 · SRT / JSONL 字幕 · 44.1kHz WAV",
+    outputPrice: "文生音频 ¥1/分钟 · 参考视频生音频 ¥6/分钟（按输出时长）",
+    site: "https://docs.volcengine.com/docs/doubao-voice/audio-generation-1-5?lang=zh", tag: "cn"
   },
   {
     vendor: "豆包", vendorClass: "v-doubao", model: "Doubao 录音文件识别 2.0", type: "asr",

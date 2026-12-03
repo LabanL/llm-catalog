@@ -168,6 +168,7 @@
   .v-mistral  { background: rgba(249,115,22,.15); color: #fdba74; }
   .v-baidu    { background: rgba(96,165,250,.15); color: #93c5fd; }
   .v-thinkingmachines { background: rgba(20,184,166,.15); color: #2dd4bf; }
+  .v-amazon   { background: rgba(255,153,0,.15); color: #ffb84d; }
 
   .multi-badge {
     display: inline-block;
@@ -310,8 +311,8 @@
 
 <div class="header">
   <h1><span class="emoji">🤖</span> <span class="title-text">2026 大模型 API 清单</span></h1>
-  <p>覆盖 21 家厂商 · 68 款主流模型 · 价格 / 上下文 / 参数量全维度对比</p>
-  <div class="update">数据更新于 2026 年 12 月 1 日 · 价格均为每百万 Token · 人民币（¥）/ 美元（$）</div>
+  <p>覆盖 22 家厂商 · 69 款主流模型 · 价格 / 上下文 / 参数量全维度对比</p>
+  <div class="update">数据更新于 2026 年 12 月 3 日 · 价格均为每百万 Token · 人民币（¥）/ 美元（$）</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link active">🤖 文本模型</a>
     <a href="media.html" class="nav-link">🎬 音视频模型</a>
@@ -322,7 +323,7 @@
 <div class="stats" id="stats">
   <div class="stat-card"><div class="num" id="count">0</div><div class="label">模型总数</div></div>
   <div class="stat-card"><div class="num" id="cheapest">—</div><div class="label">最低输入价</div></div>
-  <div class="stat-card"><div class="num" id="vendors">21</div><div class="label">厂商数量</div></div>
+  <div class="stat-card"><div class="num" id="vendors">22</div><div class="label">厂商数量</div></div>
   <div class="stat-card"><div class="num" id="maxctx">—</div><div class="label">最大上下文</div></div>
 </div>
 
@@ -374,16 +375,16 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：Artificial Analysis · 各厂商官方定价页面（核查截至 2026-12-01），价格可能随时调整，以官网为准</li>
-    <li>评分：Artificial Analysis Intelligence Index <strong>v5.0.2</strong>（11/24 发布、11/28 快照、12/01 复核；在 v5.0.1 基础上将 Terminal-Bench 4.0 升级为 4.1 新判分器、FrontierCode 2.0 换用新版轨迹扫描器重新判分，9 项评测与四类各 25% 权重不变），取各模型最高推理强度档；与旧版 v4.3.2 分数不可直接比较；颜色分档 ≥50 绿 · 40–49 紫 · 30–39 橙 · &lt;30 灰</li>
-    <li>评分留空：AA v5.0.2 未收录或未在最高推理档重测（如 Kimi K3 仅测 low 档、Hy4 Flash 暂未收录）；Mythos 系列为受限访问模型，AA 未评测；Qwen3.8 Flash 分数取自其开源权重版 Qwen3.8-Flash-Next</li>
+    <li>数据来源：Artificial Analysis · 各厂商官方定价页面（核查截至 2026-12-03），价格可能随时调整，以官网为准</li>
+    <li>评分：Artificial Analysis Intelligence Index <strong>v5.0.2</strong>（11/24 发布、11/28 快照、12/03 复核；在 v5.0.1 基础上将 Terminal-Bench 4.0 升级为 4.1 新判分器、FrontierCode 2.0 换用新版轨迹扫描器重新判分，9 项评测与四类各 25% 权重不变），取各模型最高推理强度档；与旧版 v4.3.2 分数不可直接比较；颜色分档 ≥50 绿 · 40–49 紫 · 30–39 橙 · &lt;30 灰</li>
+    <li>评分留空：AA v5.0.2 未收录或未在最高推理档重测（如 Kimi K3 仅测 low 档、Hy4 Flash 暂未收录、GLM-5.4 暂无 AA 页）；Mythos 系列为受限访问模型，AA 未评测；Qwen3.8 Flash 分数取自其开源权重版 Qwen3.8-Flash-Next</li>
     <li>限时价（表中为当前实付价）：Hy4 5 折至 12/31（原价 ¥6 / ¥0.3 / ¥18）；Spark X2.6 限时 6 折（原价 ¥1.5 / ¥6）；LongCat-2.5 为限时价。以下优惠已于 11/30 到期，表中已恢复标准价：Gemini 4 Carbon / Argon 尝鲜价（$2 / $10 → $4 / $20）、ERNIE 5.5 Flash 5 折（¥1 / ¥4 → ¥2 / ¥8）、Hy4 Flash 腾讯云 TokenHub 5 折</li>
     <li>分档计价：DeepSeek、ERNIE 表中为高峰价，空闲时段半价（DeepSeek 高峰为工作日 9:00–12:00、14:00–18:00，ERNIE 高峰为 8:00–22:00）；OpenAI 单次输入超 272K 时整次请求输入 ×2、输出 ×1.5；Grok 4.7、Muse Ember 单次输入超 200K 切换长上下文费率；Claude Haiku 5.5 按 ≤100K / &gt;100K 两档计价</li>
     <li>高速档另计：Claude Fable / Mythos 5.2 Fast 模式 $16 / $80；GPT-6.1 Sol Ultrafast 为标准价 6 倍；Kimi K3.1 Pro 高速版 ¥26 / ¥136；Grok 4.7 高速变体价格翻倍；MiMo V2.6 Pro 另有 UltraSpeed 档</li>
     <li>延迟处理：OpenAI GPT-6.2 Astra / Sol 可选择 2 小时 / 8 小时等待档，分别约 7 折 / 6 折</li>
-    <li>定价参考：Gemini 4 Neon 为 $3 / $0.15 / $15，较 Carbon 标准价低 25%；Qwen4-Max 国内 ¥10 / ¥0.5 / ¥30、国际 $1.50 / $0.075 / $4.50；Inkling 2 Small 为 Tinker Serverless 推理（Beta）价；Step 5 与 Step 5 Preview 同价</li>
-    <li>规格说明：Gemini 4 系列输入与输出共享 1M 统一窗口，单次同步输出 64K，long decode 可至约 1M；Claude Mythos 5.1 / 5.2 仅向通过 Anthropic 验证计划的组织开放；SenseNova 6.8 Flash 暂无官方按量价（经 Token Plan 公测提供）；<code>deepseek-flash</code> 即 DeepSeek-V4.1-Flash-1017；Step 5 官方未披露参数量，表中 600B-A27B 取自 AA / OpenRouter 标注（与 Step 5 Preview 同架构）；Agnes 2.5 Pro Theta 的 API 上下文为 1M（开放权重配置为 262K）</li>
-    <li>暂不收录：Grok 4.8（截至 11/30 仍未正式发布，无 API）、GLM-5.4（11/23 发布，仅向 GLM Coding Plan 开放，按量 API 待安全评估后上线）、Muse Wonder Full（仅 Muse Code 订阅）、Gemini 4 Neon Cyber（仅 Fairwind 计划）、OpenAI Healthcare 模型配置（行业专用）</li>
+    <li>定价参考：GLM-5.4 与 GLM-5.3 同价（国内 ¥8 / ¥2 / ¥28，国际 $1.4 / $0.26 / $4.4）；Amazon Ergo 为 Bedrock Global 跨区域价（US 跨区域 $1.10 / $3.30）；Gemini 4 Neon 为 $3 / $0.15 / $15，较 Carbon 标准价低 25%；Qwen4-Max 国内 ¥10 / ¥0.5 / ¥30、国际 $1.50 / $0.075 / $4.50；Inkling 2 Small 为 Tinker Serverless 推理（Beta）价；Step 5 与 Step 5 Preview 同价</li>
+    <li>规格说明：GLM-5.4 为 Loop Transformer（28 层循环两轮，~750B），支持文本 / 图像 / 视频 / 文件输入，Arena+ 1508（AA 尚未收录；网传 58 分未经证实）；Gemini 4 系列输入与输出共享 1M 统一窗口，单次同步输出 64K，long decode 可至约 1M；Claude Mythos 5.1 / 5.2 仅向通过 Anthropic 验证计划的组织开放；SenseNova 6.8 Flash 暂无官方按量价（经 Token Plan 公测提供）；<code>deepseek-flash</code> 即 DeepSeek-V4.1-Flash-1017；Step 5 官方未披露参数量，表中 600B-A27B 取自 AA / OpenRouter 标注（与 Step 5 Preview 同架构）；Agnes 2.5 Pro Theta 的 API 上下文为 1M（开放权重配置为 262K）</li>
+    <li>暂不收录：Grok 4.8（截至 12/2 仍未正式发布，无 API）、GPT-6.2 Cyber（12/2 发布，仅限符合条件客户，网络安全专用）、Muse Wonder Full（仅 Muse Code 订阅）、Gemini 4 Neon Cyber（仅 Fairwind 计划）、OpenAI Healthcare 模型配置（行业专用）</li>
   </ul>
 </div>
 
@@ -504,6 +505,13 @@ const models = [
   },
   // ── 智谱 GLM ──
   {
+    vendor: "智谱 AI", vendorClass: "v-glm", model: "GLM-5.4",
+    params: "~750B (Loop Transformer)", maxInput: "1M", maxOutput: "128K",
+    inputPrice: "¥8", cachePrice: "¥2", outputPrice: "¥28",
+    site: "https://open.bigmodel.cn", tag: "cn,flagship",
+    multimodal: ["text","image","video"], score: null
+  },
+  {
     vendor: "智谱 AI", vendorClass: "v-glm", model: "GLM-5.3",
     params: "753B", maxInput: "1M", maxOutput: "128K",
     inputPrice: "¥8", cachePrice: "¥2", outputPrice: "¥28",
@@ -516,13 +524,6 @@ const models = [
     inputPrice: "¥0.8", cachePrice: "¥0.23", outputPrice: "¥2.8",
     site: "https://open.bigmodel.cn", tag: "cn",
     multimodal: ["text","image","video"], score: 28
-  },
-  {
-    vendor: "智谱 AI", vendorClass: "v-glm", model: "GLM-5.2",
-    params: "~744B MoE", maxInput: "1M", maxOutput: "16K",
-    inputPrice: "$2.5", cachePrice: "$0.5", outputPrice: "$10",
-    site: "https://z.ai", tag: "cn,flagship",
-    multimodal: ["text"], score: null
   },
   // ── 腾讯混元 ──
   {
@@ -872,6 +873,14 @@ const models = [
     inputPrice: "$0.7", cachePrice: "$0.07", outputPrice: "$2.1",
     site: "https://docs.mistral.ai/models/mistral-large-4-0", tag: "intl,flagship,cheap",
     multimodal: ["text","image"], score: 26
+  },
+  // ── Amazon ──
+  {
+    vendor: "Amazon", vendorClass: "v-amazon", model: "Amazon Ergo 1.0",
+    params: "1.1T MoE (55B active)", maxInput: "1M", maxOutput: "128K",
+    inputPrice: "$1", cachePrice: "$0.03", outputPrice: "$3",
+    site: "https://aws.amazon.com/products/ergo", tag: "intl,flagship,cheap",
+    multimodal: ["text"], score: 38
   },
   // ── Thinking Machines ──
   {

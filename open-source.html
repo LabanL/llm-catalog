@@ -67,6 +67,7 @@
   .v-openai   { background: rgba(16,185,129,.15); color: #34d399; }
   .v-google   { background: rgba(234,179,8,.15);  color: #fde047; }
   .v-mistral  { background: rgba(249,115,22,.15); color: #fdba74; }
+  .v-amazon   { background: rgba(255,153,0,.15); color: #ffb84d; }
   .v-ms       { background: rgba(56,189,248,.15); color: #7dd3fc; }
   .v-nvidia   { background: rgba(34,197,94,.15);  color: #4ade80; }
   .v-deepseek { background: rgba(99,102,241,.15); color: #a5b4fc; }
@@ -285,7 +286,7 @@
 <div class="header">
   <h1>📦 2026 主流开源大模型清单</h1>
   <p>开放权重 · 可私有化部署 · 覆盖文本 / 多模态 / 视觉生成 / 语音</p>
-  <div class="update">数据更新于 2026 年 12 月 1 日 · 显存为常见推理配置估算 · 以官方仓库为准</div>
+  <div class="update">数据更新于 2026 年 12 月 3 日 · 显存为常见推理配置估算 · 以官方仓库为准</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link">🤖 文本模型 API</a>
     <a href="media.html" class="nav-link">🎬 音视频模型 API</a>
@@ -348,10 +349,10 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：各组织官方仓库（Hugging Face / GitHub / ModelScope）与模型卡公开信息（核查截至 2026-12-01）</li>
+    <li>数据来源：各组织官方仓库（Hugging Face / GitHub / ModelScope）与模型卡公开信息（核查截至 2026-12-03）</li>
     <li>「部署门槛」为社区常见推理精度（BF16 / FP8 / INT4 量化）下的显存估算，仅作选型参考</li>
     <li>标注「可商用」以官方许可证为准，Llama / Gemma / 自定义许可通常附带月活、营收或署名等附加条款，商用前请阅读原文</li>
-    <li>暂不收录：腾讯 Hy4 正式版权重仍未发布（表中为 preview 权重）；Qwen4 系列小尺寸开源权重截至 11/30 仍未发布；智谱 GLM-5.4 权重待安全加固后开源；阶跃 Step 5 正式版暂为闭源（表中保留 Step 5 Preview 权重）；Mistral Clipstral（多模态向量模型）、腾讯 Hy MT3（翻译专用）等专用模型未单列</li>
+    <li>暂不收录：腾讯 Hy4 正式版权重仍未发布（表中为 preview 权重）；Qwen4 系列小尺寸开源权重截至 12/3 仍未发布；智谱 GLM-5.4 权重待安全加固后开源（API 已于 12/2 上线）；阶跃 Step 5 正式版暂为闭源（表中保留 Step 5 Preview 权重）；NVIDIA Nemotron 4 Super（2027 年初）、Ai2 DR-Tulu2-4B / MolmoWeb 2（专用 Agent）、Mistral Clipstral（多模态向量）、腾讯 Hy MT3（翻译专用）等未单列</li>
   </ul>
 </div>
 
@@ -404,6 +405,16 @@ const models = [
     vram:"4×H100 / INT4 单节点", deployNum:220,
     feat:"超长上下文，单节点可部署", tag:"overseas",
     links:[{t:"🤗 HF", u:"https://huggingface.co/meta-llama"}]
+  },
+
+  /* ─────────── 海外 · Amazon ─────────── */
+  {
+    vendor:"Amazon", vendorClass:"v-amazon", model:"Amazon Ergo-1.0", cat:"code", catLabel:"💻 代码/Agent",
+    params:"1.1T MoE (55B 激活)", paramsNum:1100, active:"55B", arch:"moe",
+    ctx:"1M", ctxNum:1000, license:"Amazon Ergo Open-Weights License（MaaS 连续 12 个月营收 > $2000 万需另签）", licClass:"perm",
+    vram:"MXFP4 约 626GB · 8×H200；BF16 约 2.2TB", deployNum:700,
+    feat:"12/1 发布：Amazon 首个开放权重前沿模型，256 路由专家（8 激活）+1 共享，面向软件工程与长程 Agent；SGLang / vLLM Day-0，Bedrock $1 / $0.03 / $3；AA v5.0.2 38 分为美国开放权重最高、开放权重第二（仅次于 Kimi K3.1 Pro 47）；自定义许可非 OSI 开源", tag:"overseas",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/Amazon-FMR/Ergo"},{t:"🏠 官网", u:"https://aws.amazon.com/products/ergo"}]
   },
 
   /* ─────────── 海外 · OpenAI ─────────── */
@@ -648,7 +659,7 @@ const models = [
     params:"552B MoE (输入 8B / 输出 16B 激活)", paramsNum:552, active:"8B / 16B", arch:"moe",
     ctx:"1M", ctxNum:1000, license:"MIT", licClass:"open",
     vram:"8×H100 / FP8 约 552GB 权重", deployNum:640,
-    feat:"CED 因果编码-解码非对称架构，原生文本+图像输入，全局 KV Cache 压至 890 bytes/token；AA v4.3 智能指数 40", tag:"cn",
+    feat:"CED 因果编码-解码非对称架构，原生文本+图像输入，全局 KV Cache 压至 890 bytes/token；AA v5.0.2 智能指数 32", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/deepseek-ai/DeepSeek-Flash"},{t:"🐙 GitHub", u:"https://github.com/deepseek-ai"}]
   },
   {
@@ -674,7 +685,7 @@ const models = [
     params:"125B MoE (6B 激活)", paramsNum:125, active:"6B", arch:"moe",
     ctx:"256K", ctxNum:256, license:"Qwen Community License 1.0（可商用附条款）", licClass:"perm",
     vram:"2×H100 / FP8 约 125GB 权重", deployNum:160,
-    feat:"Qwen4 架构预览版，多模态 MoE，AA 智能指数 56", tag:"cn",
+    feat:"Qwen4 架构预览版，多模态 MoE，AA v5.0.2 智能指数 28", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/Qwen"},{t:"🐙 GitHub", u:"https://github.com/QwenLM/Qwen3"}]
   },
   {
@@ -732,7 +743,7 @@ const models = [
     params:"753B MoE", paramsNum:753, active:"40B", arch:"moe",
     ctx:"1M", ctxNum:1000, license:"MIT", licClass:"open",
     vram:"16×H100 集群", deployNum:1280,
-    feat:"国产开源旗舰，AA 智能指数 60", tag:"cn",
+    feat:"国产开源旗舰，AA v5.0.2 智能指数 32", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/zai-org"},{t:"🐙 GitHub", u:"https://github.com/zai-org"}]
   },
   {
@@ -808,7 +819,7 @@ const models = [
     params:"428B MoE (23B 激活)", paramsNum:428, active:"23B", arch:"moe",
     ctx:"1M", ctxNum:1000, license:"MiniMax Community（商用需署名，营收 > $2000 万需授权）", licClass:"perm",
     vram:"4×H100 / 原生低精度权重约 252GB", deployNum:320,
-    feat:"10/23 开放权重（API 10/19 上线，即此前匿名刷屏的 Space Bunny）：AA 智能指数 43，缓存读取价为输入 1/10，DeepSWE 73.7% / OSWorld V2 61.7，昇腾 / 平头哥 / 昆仑芯 / 摩尔线程 Day-0 适配", tag:"cn",
+    feat:"10/23 开放权重（API 10/19 上线，即此前匿名刷屏的 Space Bunny）：AA v5.0.2 智能指数 29，缓存读取价为输入 1/10，DeepSWE 73.7% / OSWorld V2 61.7，昇腾 / 平头哥 / 昆仑芯 / 摩尔线程 Day-0 适配", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/MiniMaxAI"},{t:"🐙 GitHub", u:"https://github.com/MiniMax-AI"}]
   },
   {
@@ -914,7 +925,7 @@ const models = [
     params:"600B MoE (27B 激活)", paramsNum:600, active:"27B", arch:"moe",
     ctx:"1M", ctxNum:1000, license:"StepFun Model License 1.0", licClass:"perm",
     vram:"8×H200 / FP8 单节点（BF16 16×H200）", deployNum:640,
-    feat:"10/15 开放权重（BF16 / FP8，HF + ModelScope）：原生文本 / 图像 / 视频输入，编程 / 软件工程 / 金融前沿水平，AA 指数追平 Kimi K3；昇腾 / 壁仞 / 沐曦 / 摩尔线程 Day-0 适配", tag:"cn",
+    feat:"10/15 开放权重（BF16 / FP8，HF + ModelScope）：原生文本 / 图像 / 视频输入，编程 / 软件工程 / 金融前沿水平，AA v5.0.2 智能指数 29；昇腾 / 壁仞 / 沐曦 / 摩尔线程 Day-0 适配", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/stepfun-ai/Step-5-Preview"},{t:"🐙 GitHub", u:"https://github.com/stepfun-ai"}]
   },
   {

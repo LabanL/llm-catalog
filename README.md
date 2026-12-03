@@ -1,11 +1,11 @@
 # 🤖 2026 大模型 API 清单
 
-实时对比 21 家厂商、68 款主流大模型的 API 定价、上下文窗口、多模态能力与综合评分。
+实时对比 22 家厂商、69 款主流大模型的 API 定价、上下文窗口、多模态能力与综合评分。
 
 本仓库包含三份数据清单：
-- **[`index.html`](./index.html)** — 文本大模型（对话/推理/代码）：21 家厂商，68 款模型
-- **[`media.html`](./media.html)** — 音视频大模型（视频/图像/TTS/ASR/音乐）：18 家厂商，76 款模型
-- **[`open-source.html`](./open-source.html)** — 主流开源大模型（开放权重/可私有化部署）：32 家组织，77 款模型
+- **[`index.html`](./index.html)** — 文本大模型（对话/推理/代码）：22 家厂商，69 款模型
+- **[`media.html`](./media.html)** — 音视频大模型（视频/图像/TTS/ASR/音乐）：18 家厂商，78 款模型
+- **[`open-source.html`](./open-source.html)** — 主流开源大模型（开放权重/可私有化部署）：33 家组织，78 款模型
 
 🔗 **在线访问**：https://labanl.github.io/llm-catalog/
 
@@ -15,7 +15,7 @@
 
 | 字段 | 说明 |
 |------|------|
-| 模型厂商 | OpenAI / Anthropic / Google / Meta / Mistral / DeepSeek / 豆包 / 通义千问 / 智谱AI / MiniMax / 商汤 SenseNova / 月之暗面 / 小米 / 腾讯混元 / xAI / 美团 / 讯飞星火 / 百度文心 / 阶跃星辰 / Agnes AI / Thinking Machines |
+| 模型厂商 | OpenAI / Anthropic / Google / Amazon / Meta / Mistral / DeepSeek / 豆包 / 通义千问 / 智谱AI / MiniMax / 商汤 SenseNova / 月之暗面 / 小米 / 腾讯混元 / xAI / 美团 / 讯飞星火 / 百度文心 / 阶跃星辰 / Agnes AI / Thinking Machines |
 | 模型名称 | 含版本号 |
 | 模型参数量 | 已公开的标注 |
 | 最大输入 | 上下文窗口长度 |
@@ -24,7 +24,7 @@
 | 缓存命中价格 | Prompt Cache 折扣价 |
 | 输出价格 | 每百万 token |
 | 多模态 | 支持的输入类型（文本/图片/音频/视频） |
-| 评分 | Artificial Analysis Intelligence Index v5.0.2（2026-11-24 发布、11/28 快照、12/01 复核，全表统一口径，取各模型最高推理强度档） |
+| 评分 | Artificial Analysis Intelligence Index v5.0.2（2026-11-24 发布、11/28 快照、12/03 复核，全表统一口径，取各模型最高推理强度档） |
 | 官网地址 | 各厂商官方定价页面 |
 
 ### 音视频模型 (media.html)
@@ -44,7 +44,7 @@
 
 | 字段 | 说明 |
 |------|------|
-| 组织 / 厂商 | Meta / OpenAI / Google / Mistral / DeepSeek / 阿里通义 / 智谱 / 月之暗面 / MiniMax / 腾讯混元 / 百度文心 / 小米 / 阶跃星辰 / 美团 / 商汤 / 讯飞星火 / 面壁 / 上海 AI Lab / 微软 / NVIDIA / Thinking Machines / IBM / Agnes AI / xAI 等 |
+| 组织 / 厂商 | Amazon / Meta / OpenAI / Google / Mistral / DeepSeek / 阿里通义 / 智谱 / 月之暗面 / MiniMax / 腾讯混元 / 百度文心 / 小米 / 阶跃星辰 / 美团 / 商汤 / 讯飞星火 / 面壁 / 上海 AI Lab / 微软 / NVIDIA / Thinking Machines / IBM / Agnes AI / xAI 等 |
 | 模型 | 含版本与规模标识 |
 | 类别 | 💬 文本/推理 · 🌟 全模态 · 👁️ 视觉语言 · 🎥 视频生成 · 🖼️ 图像/3D 生成 · 💻 代码/Agent |
 | 参数量 | 总参数 / MoE 激活参数 |
@@ -65,11 +65,24 @@
 ## 📊 数据来源
 
 - 定价数据：各厂商官方定价页面
-- 评分数据：[Artificial Analysis](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) Intelligence Index **v5.0.2**（2026-11-24 发布、11/28 快照、12/01 复核，全表统一口径，取各模型最高推理强度档 max / xhigh / high；v5 与此前 v4.3.2 分数不可直接比较）
+- 评分数据：[Artificial Analysis](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) Intelligence Index **v5.0.2**（2026-11-24 发布、11/28 快照、12/03 复核，全表统一口径，取各模型最高推理强度档 max / xhigh / high；v5 与此前 v4.3.2 分数不可直接比较）
 - 多模态能力：各厂商官方文档
 - 开源模型：各组织官方模型卡与仓库 README（协议与参数以官方为准）
 
 ## 🗓️ 更新记录
+
+- **2026-12-03**（本轮核查窗口 12/01–12/03）：
+  - 文本页（68 → 69 款，21 → 22 家）：
+    - 智谱：**GLM-5.4 API 正式上线**（12/2，`glm-5.4`；~750B Loop Transformer，28 层循环两轮；1M / 128K；文本 + 图像 + 视频 + 文件输入；国内 **¥8 / ¥2 缓存 / ¥28**、国际 **$1.4 / $0.26 / $4.4**，与 GLM-5.3 同价；Arena+ 1508，AA v5.0.2 尚未收录（网传 58 分未经证实）；火山方舟同日上线；权重仍待安全加固后开源）
+    - 新增厂商 **Amazon**：**Ergo 1.0**（12/1 re:Invent 发布，Amazon 首个开放权重前沿模型，1.1T MoE / 55B 激活，1M / 128K，文本输入；Bedrock Global **$1 / $0.03 缓存 / $3**（US 跨区域 $1.10 / $3.30），400+ tok/s，Turbo 模式 2,200 tok/s 限量预览；AA v5.0.2 **38**，美国开放权重最高、开放权重第二）
+    - 移除旧代模型 **GLM-5.2**（智谱保留 GLM-5.4 / 5.3 / 5.3-Flash）
+  - 音视频页（76 → 78 款，18 家不变）：
+    - 豆包：**Seed Audio 1.5**（12/2 火山方舟 API；文生音频 ¥1/分钟、参考视频生音频 ¥6/分钟；单次最长 6 分钟、最多 6 轨分轨、30+ 语种视频翻配）
+    - 豆包：**Seed TTS 3.0**（12/1 API；80+ 情感标签、1000+ 音色、100+ 语言与 17 种中文方言；**¥1.5/万字符**，国际 $20/百万字符）
+  - 开源页（77 → 78 款，32 → 33 家）：新增 **Amazon Ergo-1.0**（MXFP4 626GB / MXFP8 1.17TB / BF16 2.22TB，SGLang / vLLM Day-0，Amazon Ergo Open-Weights License，MaaS 年营收 > $2000 万需另签）
+  - 数据勘误：开源页旧 AA 分数统一到 v5.0.2——DeepSeek-Flash 40 → **32**、Qwen3.8-Flash-Next 56 → **28**、GLM-5.3 60 → **32**、MiniMax-M3.1-Flash 43 → **29**、Step 5 Preview 补为 **29**
+  - 已核查但**暂不收录**：OpenAI **GPT-6.2 Cyber**（12/2，仅符合条件客户，网络安全专用，未公布价格 / 上下文）、xAI **Grok 4.8**（截至 12/2 仍未正式发布）、Qwen4 小尺寸开源权重（截至 12/3 未发布）、智谱 GLM-5.4 权重（仍待安全加固后开源）、NVIDIA **Nemotron 4 Super**（2027 年初）、Ai2 **DR-Tulu2-4B / MolmoWeb 2**（专用 Agent）、Mistral **Clipstral**（多模态向量）、腾讯 **Hy MT3**（翻译专用）
+  - 其余厂商：Anthropic、Google 文本、DeepSeek、月之暗面、MiniMax、小米、美团、讯飞星火、Meta、Mistral 文本、Thinking Machines 本窗口内无新模型；Step 5 正式版仅补全自测成绩单，价格 / 规格无变化
 
 - **2026-12-01**（本轮核查窗口 11/22–12/01）：
   - **评分口径升级至 AA Intelligence Index v5.0.2**（11/24 发布：Terminal-Bench 4.0 → 4.1，同 66 题换用新判分器；FrontierCode 2.0 用新版轨迹扫描器重新判分；9 项评测与权重不变）。按 11/28 快照、12/01 复核，分数变动：Gemini 4 Neon 61 → **62**（与 GPT-6.2 Astra 并列第 2）、Gemini 4 Argon 50 → **51**、Kimi K3.1 Pro 46 → **47**、Claude Haiku 5.5 36 → **37**、Claude Fable 5.1 50 → **49**、DeepSeek V4.1 Flash 1017 33 → **32**、Qwen3.8 Flash（取 Flash-Next）29 → **28**；新补分 Grok 4.6 **31**（xhigh）、ERNIE 5.5 Flash Preview **31**；其余条目分数不变（Fable 5.2 65 仍居首）
