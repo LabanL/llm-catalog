@@ -88,6 +88,7 @@
   .v-thinkingmachines { background: rgba(20,184,166,.15); color: #2dd4bf; }
   .v-sensenova{ background: rgba(0,200,160,.15); color: #2dd4bf; }
   .v-agnes    { background: rgba(236,72,153,.15); color: #f472b6; }
+  .v-fish     { background: rgba(236,72,153,.15); color: #f9a8d4; }
 
   /* 类别徽标 */
   .cat-badge {
@@ -286,7 +287,7 @@
 <div class="header">
   <h1>📦 2026 主流开源大模型清单</h1>
   <p>开放权重 · 可私有化部署 · 覆盖文本 / 多模态 / 视觉生成 / 语音</p>
-  <div class="update">数据更新于 2026 年 12 月 3 日 · 显存为常见推理配置估算 · 以官方仓库为准</div>
+  <div class="update">数据更新于 2026 年 12 月 15 日 · 显存为常见推理配置估算 · 以官方仓库为准</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link">🤖 文本模型 API</a>
     <a href="media.html" class="nav-link">🎬 音视频模型 API</a>
@@ -349,10 +350,10 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：各组织官方仓库（Hugging Face / GitHub / ModelScope）与模型卡公开信息（核查截至 2026-12-03）</li>
+    <li>数据来源：各组织官方仓库（Hugging Face / GitHub / ModelScope）与模型卡公开信息（核查截至 2026-12-15）</li>
     <li>「部署门槛」为社区常见推理精度（BF16 / FP8 / INT4 量化）下的显存估算，仅作选型参考</li>
     <li>标注「可商用」以官方许可证为准，Llama / Gemma / 自定义许可通常附带月活、营收或署名等附加条款，商用前请阅读原文</li>
-    <li>暂不收录：腾讯 Hy4 正式版权重仍未发布（表中为 preview 权重）；Qwen4 系列小尺寸开源权重截至 12/3 仍未发布；智谱 GLM-5.4 权重待安全加固后开源（API 已于 12/2 上线）；阶跃 Step 5 正式版暂为闭源（表中保留 Step 5 Preview 权重）；NVIDIA Nemotron 4 Super（2027 年初）、Ai2 DR-Tulu2-4B / MolmoWeb 2（专用 Agent）、Mistral Clipstral（多模态向量）、腾讯 Hy MT3（翻译专用）等未单列</li>
+    <li>暂不收录：腾讯 Hy4 正式版权重仍未发布（表中为 preview 权重）；智谱 GLM-5.4 权重待安全加固后开源（API 已于 12/2 上线）；MiniMax M4 权重承诺完成安全评测后数周内开源（截至 12/15 未发布）；阶跃 Step 5 正式版暂为闭源（表中保留 Step 5 Preview 权重）；Qwen4-35B-A3B 官方托管 API 尚未公布价格（本表收录其 Apache 2.0 权重）；NVIDIA Nemotron 4 Super（2027 年初）、Ai2 DR-Tulu2-4B / MolmoWeb 2（专用 Agent）、MedGemma 2 / CellGemma（医疗 / 生物专用）、Mistral Clipstral（多模态向量）、腾讯 Hy MT3（翻译专用）、Zyphra ZAYA1.5-8B-Diffusion、InfiX-V1、OpenThai 2.1、Cohere Transcribe 2 等未单列</li>
   </ul>
 </div>
 
@@ -565,6 +566,22 @@ const models = [
     links:[{t:"🤗 HF", u:"https://huggingface.co/allenai/OLMo-3-32B-Think"}]
   },
   {
+    vendor:"Allen AI", vendorClass:"v-others", model:"Molmo 3 4B / 8B", cat:"vlm", catLabel:"👁️ 视觉语言",
+    params:"4B / 8B Dense（基于 Qwen3 + SigLIP 2）", paramsNum:8, active:"8B", arch:"dense",
+    ctx:"—", ctxNum:0, license:"Apache 2.0（权重；部分第三方训练数据限学术 / 非商用研究）", licClass:"perm",
+    vram:"4B ≥16GB GPU（fp32 约 20GB）· 8B ≥24GB GPU（fp32 约 35GB）", deployNum:24,
+    feat:"12/3 发布并全开放（权重 + 训练数据 + 代码）：面向 3D 感知、2D/3D 定位、深度 / 表面法线 / 分割 / 空间与具身推理，保留 Molmo 2 图像 / 视频 / 多图理解；8B Normal-Eval 74.7（GPT-6 Astra 56.7）、3D MVP-Eval 66.6（GPT-6 Astra 12.3）、Depth 83.0；4B 可作机器人 VLA 骨干（LIBERO 98.2%）", tag:"overseas",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/allenai/Molmo3-8B"},{t:"📝 Blog", u:"https://allenai.org/blog/molmo3"}]
+  },
+  {
+    vendor:"Fish Audio", vendorClass:"v-fish", model:"Fish Audio Realtime1-Mini (Thinker + ATD)", cat:"audio", catLabel:"🔊 语音/音频",
+    params:"Thinker 35B MoE (3B 激活) · ATD 0.6B 编码器 + 4B 骨干", paramsNum:35, active:"3B", arch:"moe",
+    ctx:"256K（262,144）", ctxNum:256, license:"Fish Audio Community License v1.1（年营收 ≥ $50 万商用需授权；Hosted Service 一律需另签）", licClass:"perm",
+    vram:"Thinker BF16 约 70GB（1×H200 / B200）；ATD FP8 KV 单卡 H200 可承载 640 路并发", deployNum:80,
+    feat:"12/14 发布并开源：全双工语音 Agent 核心，35B-A3B 混合 Gated DeltaNet / Attention 音频推理模型（原始音频直接推理、无中间转写）+ ATD 流式轮次检测（每 320ms 无 VAD）；AA S2S Index 84.9 第 5、Big Bench Audio 99.7 第 1、τ-Voice 2.0 80.7 第 1；托管 API $1.20/小时（Live 3 语音层），vLLM-Omni / SGLang Day-0，MTP 解码 367 tok/s（1×B200）", tag:"overseas",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/fishaudio/realtime1-mini-thinker"},{t:"🐙 GitHub", u:"https://github.com/fishaudio/fish-realtime"}]
+  },
+  {
     vendor:"IBM", vendorClass:"v-others", model:"Granite 4.0 32B", cat:"text", catLabel:"💬 文本/推理",
     params:"32B Hybrid Mamba-2", paramsNum:32, active:"32B", arch:"dense",
     ctx:"512K", ctxNum:512, license:"Apache 2.0", licClass:"open",
@@ -655,12 +672,12 @@ const models = [
     links:[{t:"🤗 HF", u:"https://huggingface.co/deepseek-ai"},{t:"🐙 GitHub", u:"https://github.com/deepseek-ai"}]
   },
   {
-    vendor:"DeepSeek", vendorClass:"v-deepseek", model:"DeepSeek-Flash", cat:"vlm", catLabel:"👁️ 视觉语言",
-    params:"552B MoE (输入 8B / 输出 16B 激活)", paramsNum:552, active:"8B / 16B", arch:"moe",
+    vendor:"DeepSeek", vendorClass:"v-deepseek", model:"DeepSeek-V4.1-Flash-1214", cat:"vlm", catLabel:"👁️ 视觉语言",
+    params:"552B MoE 主干（输入 8B / 输出 16B 激活）+ Engram，HF 计约 763B", paramsNum:763, active:"8B / 16B", arch:"moe",
     ctx:"1M", ctxNum:1000, license:"MIT", licClass:"open",
-    vram:"8×H100 / FP8 约 552GB 权重", deployNum:640,
-    feat:"CED 因果编码-解码非对称架构，原生文本+图像输入，全局 KV Cache 压至 890 bytes/token；AA v5.0.2 智能指数 32", tag:"cn",
-    links:[{t:"🤗 HF", u:"https://huggingface.co/deepseek-ai/DeepSeek-Flash"},{t:"🐙 GitHub", u:"https://github.com/deepseek-ai"}]
+    vram:"8×H100 / 约 510GB 权重（混合 FP8 / INT8）", deployNum:640,
+    feat:"12/14 更新（MIT 权重同步上 HF / ModelScope）：NVIDIA + 昇腾 950DT 联合训练，Terminal-Bench 4.1 61.1（1017 为 39.2）、Terminal-Bench Science 0.1 46.5、OSWorld V2.1 83.3、THU-ResearchMath 65.7；并行工具调用显著降低端到端耗时，强化 Computer Use（DeepSeek Harness / Codex / Claude Code / OpenCode）；API 价格不变；AA v5.0.2 暂未收录 1214（当前 AA 收录 1017 版 32 分）", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"},{t:"🐙 GitHub", u:"https://github.com/deepseek-ai"}]
   },
   {
     vendor:"DeepSeek", vendorClass:"v-deepseek", model:"DeepSeek-OCR 3B", cat:"vlm", catLabel:"👁️ 视觉语言",
@@ -679,6 +696,14 @@ const models = [
     vram:"32×H100 以上集群", deployNum:3000,
     feat:"Qwen3.8 Max 开源版，GPQA-D 92.6 / PaperBench 93.0 / CodeArena 全球第 4", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/Qwen"},{t:"🐙 GitHub", u:"https://github.com/QwenLM/Qwen3"}]
+  },
+  {
+    vendor:"阿里 (通义)", vendorClass:"v-qwen", model:"Qwen4-35B-A3B", cat:"vlm", catLabel:"👁️ 视觉语言",
+    params:"35B MoE (3.8B 激活) + 20.5B PLE（约 56B 总参）", paramsNum:57, active:"3.8B", arch:"moe",
+    ctx:"1M", ctxNum:1000, license:"Apache 2.0", licClass:"open",
+    vram:"FP8 约 40GB + 20.5GB 主机内存（1×H100 80GB）；BF16 约 73GB（1×H200 141GB）；Q4 GGUF 约 22GB", deployNum:40,
+    feat:"12/4 发布（首个开放权重 Qwen4）：混合 Gated DeltaNet + QSA 稀疏注意力 + 门控残差流，原生文本 / 图像 / 视频输入，1M 原生上下文，4 档 reasoning_effort（xhigh / high / low / off）；BF16 / FP8 / OMLX / GGUF（支持 MTP 投机解码），transformers / llama.cpp / vLLM / SGLang Day-0；AA v5.0.2 智能指数 25（xhigh）；Qwen Cloud 官方 API 即将上线，暂未公布价格", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/Qwen/Qwen4-35B-A3B"},{t:"📝 Blog", u:"https://huggingface.co/blog/qwen4"}]
   },
   {
     vendor:"阿里 (通义)", vendorClass:"v-qwen", model:"Qwen3.8-Flash-Next", cat:"vlm", catLabel:"👁️ 视觉语言",
@@ -983,6 +1008,14 @@ const models = [
     vram:"端侧 8GB（手机可跑）", deployNum:8,
     feat:"端侧多模态标杆，可跑在手机 / 车机", tag:"cn",
     links:[{t:"🤗 HF", u:"https://huggingface.co/openbmb/MiniCPM-V-4_5"},{t:"🐙 GitHub", u:"https://github.com/OpenBMB/MiniCPM-V"}]
+  },
+  {
+    vendor:"面壁智能", vendorClass:"v-others", model:"MiniCPM5-15B-A2.5B", cat:"text", catLabel:"💬 文本/推理",
+    params:"15B MoE (2.5B 激活；AA 计 2.77B)", paramsNum:15, active:"2.5B", arch:"moe",
+    ctx:"512K", ctxNum:512, license:"Apache 2.0", licClass:"open",
+    vram:"BF16 约 30GB · Q8_0 约 16GB · Q4_K_M 约 9GB（手机 / 端侧可跑）", deployNum:9,
+    feat:"12/3 发布：MiniCPM5 系列首个 MoE、端侧 Agent 定位，28 层 / 160 路由专家，524K 原生上下文，混合思考 + 工具调用；BF16 / SFT / GGUF / MLX / GPTQ / LiteRT 全量开放，vLLM Day-0；AA v5.0.2 智能指数 11（<4B 激活开放权重最高）；2026 CMO 官方金牌认证 123/126", tag:"cn",
+    links:[{t:"🤗 HF", u:"https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"},{t:"🐙 GitHub", u:"https://github.com/OpenBMB/MiniCPM"}]
   },
   {
     vendor:"面壁智能", vendorClass:"v-others", model:"MiniCPM-V 4.7", cat:"vlm", catLabel:"👁️ 视觉语言",

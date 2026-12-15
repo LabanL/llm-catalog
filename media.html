@@ -88,6 +88,8 @@
   .v-iflytek  { background: rgba(163,230,53,.15); color: #a3e635; }
   .v-heygen   { background: rgba(244,63,94,.15); color: #fb7185; }
   .v-ms       { background: rgba(56,189,248,.15); color: #7dd3fc; }
+  .v-bfl      { background: rgba(168,85,247,.15); color: #c4b5fd; }
+  .v-fish     { background: rgba(236,72,153,.15); color: #f9a8d4; }
 
   /* 类型徽标 */
   .type-badge {
@@ -254,8 +256,8 @@
 
 <div class="header">
   <h1>🎬 2026 音视频大模型 API 清单</h1>
-  <p>覆盖 18 家厂商 · 视频生成 / 图像生成 / 语音合成 / 语音识别 / 音乐创作</p>
-  <div class="update">数据更新于 2026 年 12 月 3 日 · 按官方定价页面 · 价格以原币种 / 美元显示</div>
+  <p>覆盖 20 家厂商 · 视频生成 / 图像生成 / 语音合成 / 语音识别 / 音乐创作</p>
+  <div class="update">数据更新于 2026 年 12 月 15 日 · 按官方定价页面 · 价格以原币种 / 美元显示</div>
   <div class="nav-links">
     <a href="index.html" class="nav-link">🤖 文本模型</a>
     <a href="media.html" class="nav-link active">🎬 音视频模型</a>
@@ -303,13 +305,17 @@
 
 <div class="footer">
   <ul>
-    <li>数据来源：各厂商官方定价页面与 API 文档（核查截至 2026-12-03）；仅收录提供原厂 API 的音视频 / 图像模型</li>
+    <li>数据来源：各厂商官方定价页面与 API 文档（核查截至 2026-12-15）；仅收录提供原厂 API 的音视频 / 图像模型</li>
     <li>计费单位各不相同（按秒 / 张 / 千字符 / 小时 / token），跨模型比较请换算到同一任务；MiniMax H3-Image 4K 限时 5 折（官方页面仍有效），Gemini 3.8 Flash TTS 系列促销价至 12/31</li>
     <li>GPT-Image-2.6 token 单价与 2.5 相同，但 low / medium 质量单张消耗的 token 约为 2.5 的 4.2 / 3.3 倍；Gemini Omni 1.2 Flash 官方只公布 720p 价格，其余分辨率按 token 计费</li>
     <li>Genie 4 按流式输出秒计费（$17.50/1M video tokens），单次最长 120s；MAI Image 2.7 为 Microsoft Foundry 公测价，正式价可能调整；Kling Image 4.0 参考图另计 $0.003/张；HeyGen Avatar 6 Turbo 为 $0.05/秒</li>
     <li>可灵按“单位”计费（1 单位 ≈ ¥1）；SparkAudio 1.0 只提供 token 预付套餐，音频与 token 的换算比例官方未公布</li>
     <li>MiniMax H3 系列另有扩展模型 H3-Max（768P ¥0.50/秒、480P ¥0.33/秒，偏多素材参考）与 768P→2K 再生成 ¥0.30/秒；Seedance 2.x 按 token 计费，表中元/秒为官方 16:9、5 秒、无输入视频示例折算；Hy3D 3.6 按积分计费，TokenHub 当前限时 8 折</li>
     <li>Seed Audio 1.5 于 12/2 上线火山方舟（文生音频 ¥1/分钟、参考视频生音频 ¥6/分钟）；Seed TTS 3.0 于 12/1 开放 API（¥1.5/万字符，汉字按 2 字符计），表中均为后付费价</li>
+    <li>Gemini 4 Live / Gemini 4 Live Translate 为 12/2 发布的 Gemini Live API 模型（开发者预览，暂未上 Vertex AI）：Live 音频 $0.005/分钟输入、$0.018/分钟输出；Live Translate 约 $0.0368/分钟；Gemini Transcribe 1 约 $0.19/小时音频、Transcribe Live 1 约 $0.38/小时（均按官方 25 audio tokens/秒估算）</li>
+    <li>HappyWan 标准版 480P / 720P / 1080P 输入与输出同价（¥0.3 / ¥0.6 / ¥1.2 每秒）；happywan-prime 480P 输入 ¥0.27 + 输出 ¥0.45、720P ¥0.54 + ¥0.90、1080P ¥1.08 + ¥1.80 每秒；单次 2–45s，原生音频含 30+ 语种台词 / 音乐 / 音效</li>
+    <li>Nano Banana 3 为 $0.0336 / $0.0504 / $0.113 / $0.3402 每张（1K / 2K / 4K / 8K，批处理 5 折），输入 $1.5/MTok、输出 $30/MTok；FLUX 3.1 Image 为 1MP / 4MP / 16MP（4K）分档，输入图免费，12/3–17 限时 5 折、12/17–31 7.5 折；FLUX 3.1 Video 为 BFL 原厂 API 挂载价，12/9–23 限时 5 折、12/23–1/6 7.5 折</li>
+    <li>MAI-Transcribe-2.5 为公开预览价 $0.10/小时音频（促销至 12/31，2027 价未公布）；Fish Audio Transcribe 2 Pro / Transcribe Stream 2 促销价 $0.06 / $0.12 每小时有效至 12/31，2027 起 $0.16 / $0.26；Fish Audio S3 Pro 按 UTF-8 字节计费 $15/百万字节；Realtime1-Mini 托管 API $1.20/小时，开源权重需自配流式 TTS 且受 Fish Audio Community License v1.1 约束</li>
     <li>暂不收录：腾讯混元 Hy Realtime（API 尚未开放）</li>
   </ul>
 </div>
@@ -415,6 +421,13 @@ const media = [
     outputPrice: "2.7 约 $35/千张（$0.035/张）· Flash 约 $10/千张（$0.01/张，1024×1024）",
     site: "https://microsoft.ai/news/introducing-mai-image-2-7", tag: "overseas"
   },
+  {
+    vendor: "Microsoft AI", vendorClass: "v-ms", model: "MAI-Transcribe-2.5", type: "asr",
+    typeLabel: "🔊 ASR", cap: "12/3 公开预览 · 65 语种 · 最多 10,000 偏置关键词 · 1 小时音频 <6 秒 · 内置说话人分离 / 时间戳 / 领域词偏置 · FLEURS WER 4.5% / AA-WER 1.95%",
+    inSpec: "录音（WAV / MP3 / FLAC / Ogg-Opus）· 9 个 Azure 区域", outSpec: "文本 + 词级时间戳 + 说话人标签 · verbatim / clean 模式",
+    outputPrice: "$0.10/小时音频（促销价至 12/31，2027 价未公布）· Azure Speech in Foundry / OpenRouter / Vercel",
+    site: "https://microsoft.ai/news/mai-transcribe-2-5/", tag: "overseas"
+  },
 
   /* ── Google ── */
   {
@@ -460,11 +473,46 @@ const media = [
     site: "https://ai.google.dev/gemini-api/docs/image-generation", tag: "overseas"
   },
   {
+    vendor: "Google", vendorClass: "v-google", model: "Nano Banana 3 (gemini-nano-banana-3)", type: "image",
+    typeLabel: "🖼️ 图像", cap: "12/8 发布 · 最强图像生成与编辑 · 对象级编辑 / 蒙版区域编辑 · 图层拆分 + 原生透明通道 · 可编辑 SVG · 多轮主体一致性 · 原生 1K/2K，支持直接放大至 4K/8K",
+    inSpec: "文本 + 参考图（多轮编辑 / 风格与材质参考）", outSpec: "1K / 2K 原生 · 2K / 4K / 8K 放大（最高 8192×8192）· 宽幅比例",
+    outputPrice: "$0.0336/张 (1K) · $0.0504 (2K) · $0.113 (4K) · $0.3402 (8K，批处理 5 折) · 输入 $1.5/MTok · 输出 $30/MTok",
+    site: "https://ai.google.dev/gemini-api/docs/image-generation", tag: "overseas"
+  },
+  {
     vendor: "Google", vendorClass: "v-google", model: "Lyria 3.5", type: "music",
     typeLabel: "🎵 音乐", cap: "完整曲式（主歌/副歌/桥段）· 可提交自写歌词 · 44.1kHz 立体声 · 含 SynthID 水印",
     inSpec: "文本 / 图片 prompt（最多 10 张）", outSpec: "MP3 或带封面 MP4 · 最长 3 分钟",
     outputPrice: "每首 $0.08（lyria-3.5）· 30s 预览 lyria-3-clip-preview",
     site: "https://ai.google.dev/gemini-api/docs/music-generation", tag: "overseas"
+  },
+  {
+    vendor: "Google", vendorClass: "v-google", model: "Gemini 4 Live", type: "audio",
+    typeLabel: "🎙️ 实时语音", cap: "12/2 发布 · 首音延迟 0.39s · 可选更高思考档 · 自定义声音复刻 · 主动视频 · 2,000+ 预置音色 · 128K 上下文 · Gemini Live API / Gemini app / Antigravity",
+    inSpec: "实时音频流 + 文本 / 图片 / 视频上下文", outSpec: "实时音频流 · 原生轮次检测 · 可插话",
+    outputPrice: "音频输入 $3.00/MTok（$0.005/分钟）· 音频输出 $12.00/MTok（$0.018/分钟）· 文本 $0.75 / $4.50 · 图片/视频输入 $1.00/MTok",
+    site: "https://ai.google.dev/gemini-api/docs/live", tag: "overseas"
+  },
+  {
+    vendor: "Google", vendorClass: "v-google", model: "Gemini 4 Live Translate", type: "audio",
+    typeLabel: "🎙️ 实时翻译", cap: "12/2 发布 · 70+ 语种 / 4,900+ 语对 · 翻译启动 <2s（前代 >3s）· 自动回声消除 · Google 翻译 / Meet / AI Studio / Live API",
+    inSpec: "实时音频流 · 16K 上下文", outSpec: "实时语音翻译 + 转写文本",
+    outputPrice: "音频输入 $3.50/MTok（$0.0053/分钟）· 音频输出 $21.00/MTok（$0.0315/分钟）· 约 $0.0368/分钟",
+    site: "https://ai.google.dev/gemini-api/docs/live", tag: "overseas"
+  },
+  {
+    vendor: "Google", vendorClass: "v-google", model: "Gemini Transcribe 1", type: "asr",
+    typeLabel: "🔊 ASR", cap: "12/10 发布 · 批处理转写最长 8 小时 · 93 语种 · 词级时间戳 · 最多 8 说话人（≤15 分钟）· 1,000 自定义词表 · 较前代提速约 30% · AA 非流式 WER 2.2%",
+    inSpec: "预录音频（≤8 小时）· 自动语种识别与语码切换", outSpec: "文本 + 词级时间戳 + 说话人标签 · 支持后台异步",
+    outputPrice: "$1.25/MTok 音频输入 · $7.50/MTok 文本输出（约 $0.19/小时音频）",
+    site: "https://ai.google.dev/gemini-api/docs/audio", tag: "overseas"
+  },
+  {
+    vendor: "Google", vendorClass: "v-google", model: "Gemini Transcribe Live 1", type: "asr",
+    typeLabel: "🔊 ASR", cap: "12/10 发布 · 实时流式转写 · 88 语种 · 8kHz 电话 / 16kHz PCM · 1,000 自定义词表 · 自动语种识别与语码切换 · AA 流式 WER 2.6%（第 3）· Voice Arena 流式第 1",
+    inSpec: "实时音频流（8k / 16kHz PCM，单连接 ≤10 分钟，可续接）", outSpec: "流式文本 · 32K 上下文 / 8K 输出",
+    outputPrice: "$2.50/MTok 输入 · $15.00/MTok 输出（约 $0.38/小时音频）",
+    site: "https://ai.google.dev/gemini-api/docs/audio", tag: "overseas"
   },
   {
     vendor: "Google", vendorClass: "v-google", model: "Gemini 3.8 Live", type: "audio",
@@ -601,6 +649,13 @@ const media = [
   },
 
   /* ── 阿里通义 Qwen ── */
+  {
+    vendor: "通义千问", vendorClass: "v-qwen", model: "HappyWan", type: "video",
+    typeLabel: "🎥 视频", cap: "12/7 发布 · All-in-One 全能参考视频 · 单次最长 45 秒（2–45s）· 原生音频（台词 / 音乐 / 音效，30+ 语种）· 最多 70 个参考输入（50 图 + 10 视频 + 10 音频）· 文/图/首尾帧/参考/编辑/续写 · 另有优速版 happywan-prime",
+    inSpec: "文本（≤25,000 字符）/ 图像 / 视频 / 音频参考（参考视频与音频各 ≤45s）", outSpec: "480P / 720P / 1080P · 24fps · 21:9 至 9:16 多种比例 · MP4",
+    outputPrice: "¥0.3/秒 (480P) · ¥0.6/秒 (720P) · ¥1.2/秒 (1080P)（输入视频同价）· happywan-prime 480P ¥0.27 + ¥0.45/秒、720P ¥0.54 + ¥0.90/秒、1080P ¥1.08 + ¥1.80/秒（输入 + 输出）",
+    site: "https://www.alibabacloud.com/help/en/model-studio/happywan", tag: "cn"
+  },
   {
     vendor: "通义千问", vendorClass: "v-qwen", model: "Wan3.0-Video", type: "video",
     typeLabel: "🎥 视频", cap: "All-in-One 全能参考 · 音画一体 · 单次 30 秒长叙事",
@@ -829,6 +884,52 @@ const media = [
     inSpec: "实时音频流", outSpec: "流式文本 · 90+ 语种",
     outputPrice: "$0.22/小时",
     site: "https://elevenlabs.io/blog/scribe-v3", tag: "overseas"
+  },
+
+  /* ── Black Forest Labs ── */
+  {
+    vendor: "Black Forest Labs", vendorClass: "v-bfl", model: "FLUX 3.1 Image", type: "image",
+    typeLabel: "🖼️ 图像", cap: "12/3 发布 · 最快前沿图像模型（1MP 约 3 秒）· 蒙版编辑 / 多参考一致 / 像素级编辑 / 文字修改与翻译 · 1MP–16MP（4K）· Quality / Fast 双模式",
+    inSpec: "文本 / 参考图（支持蒙版 / 多图参考 / 包围盒定位）", outSpec: "1MP / 4MP (2K) / 16MP (4K) · 支持 4K 编辑",
+    outputPrice: "Fast $0.015 / $0.04 / $0.11 每张（1MP / 4MP / 16MP）；Quality $0.030 / $0.06 / $0.28（输入图免费）· 12/3–17 限时 5 折、12/17–31 7.5 折",
+    site: "https://bfl.ai/pricing", tag: "overseas"
+  },
+  {
+    vendor: "Black Forest Labs", vendorClass: "v-bfl", model: "FLUX 3.1 Video", type: "video",
+    typeLabel: "🎥 视频", cap: "12/9 GA · 文/图/参考/编辑统一端点 · 最多 8 个混合参考（图像 / 视频 / 音频）· 同步原生音频常开 · Quality / Fast 双模式 · 单个起始帧；不支持多关键帧 / 续写 / 草稿 · 无公开权重",
+    inSpec: "文本 / 起始帧 / 1–8 个参考素材（图像与音频 ≤20MB，视频 ≤50MB，仅取前 20s）", outSpec: "5–20s · 720p / 1080p / 2K / 4K（3840×2176）· 24fps · MP4 含同步音频",
+    outputPrice: "Quality 文/图生视频 $0.12 / $0.22 / $0.28 / $0.41 每秒（720p / 1080p / 2K / 4K）· 参考/编辑 $0.13–$0.44 · Fast 各档低 $0.02 · 12/9–23 限时 5 折、12/23–1/6 7.5 折",
+    site: "https://bfl.ai/pricing", tag: "overseas"
+  },
+
+  /* ── Fish Audio ── */
+  {
+    vendor: "Fish Audio", vendorClass: "v-fish", model: "Fish Audio S3 Pro", type: "tts",
+    typeLabel: "🔊 TTS", cap: "12/2 发布 · 面向实时语音 Agent 与生产 TTS · 上下文感知文本规范化（姓名 / 号码 / 地址读音）· 68 语种 · 企业版提供 TTFA / DPA / ZDR 保障",
+    inSpec: "文本", outSpec: "流式 / 实时语音输出 · 多音色",
+    outputPrice: "$15.00/百万 UTF-8 字节（与 S2.1 Pro 同价）",
+    site: "https://fish.audio/blog/fish-audio-s3-pro/", tag: "overseas"
+  },
+  {
+    vendor: "Fish Audio", vendorClass: "v-fish", model: "Fish Audio Transcribe 2 Pro", type: "asr",
+    typeLabel: "🔊 ASR", cap: "12/2 发布 · 录音转写 · 39 语种 · 错误率与说话人标注较 Transcribe 1 Pro 改善",
+    inSpec: "录音文件", outSpec: "文本 + 说话人标注 + 时间戳",
+    outputPrice: "$0.16/音频小时（12/31 前促销 $0.06/小时）",
+    site: "https://fish.audio/blog/fish-audio-transcribe-2/", tag: "overseas"
+  },
+  {
+    vendor: "Fish Audio", vendorClass: "v-fish", model: "Fish Audio Transcribe Stream 2", type: "asr",
+    typeLabel: "🔊 ASR", cap: "12/2 发布 · 实时语音 Agent 转写 · 轮次检测 · 姓名 / 验证码 / 邮箱等细节识别",
+    inSpec: "实时音频流", outSpec: "流式文本 + 轮次检测",
+    outputPrice: "$0.26/会话小时（12/31 前促销 $0.12/小时）",
+    site: "https://fish.audio/blog/fish-audio-transcribe-2/", tag: "overseas"
+  },
+  {
+    vendor: "Fish Audio", vendorClass: "v-fish", model: "Fish Audio Realtime1-Mini", type: "audio",
+    typeLabel: "🔊 全双工语音", cap: "12/14 发布并开源 · 35B-A3B 音频推理 Thinker + ATD 流式轮次检测 · 原始音频直接推理（无中间转写）· 边说边听 / 打断 · AA S2S Index 84.9 第 5、Big Bench Audio 99.7 第 1、τ-Voice 2.0 80.7 第 1 · 托管 API 以 Live 3 语音层输出",
+    inSpec: "原始实时音频流 + 工具定义", outSpec: "实时语音 / 文本 / 工具调用 · 262K 上下文（Thinker）· 320ms 轮次检测",
+    outputPrice: "$1.20/小时（托管 API）· 开源权重 Fish Audio Community License v1.1",
+    site: "https://fish.audio/blog/fish-audio-realtime1-mini/", tag: "overseas"
   },
 
   /* ── 快手可灵 ── */
