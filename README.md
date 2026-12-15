@@ -1,11 +1,12 @@
-# 🤖 2026 大模型 API 清单
+# 🤖 最新大模型 API 清单
 
-实时对比 22 家厂商、71 款主流大模型的 API 定价、上下文窗口、多模态能力与综合评分。
+实时对比 22 家厂商、71 款主流大模型的 API 定价、上下文窗口、多模态能力与综合评分；另收录 91 款音视频模型、82 款开源模型与 20 款越狱衍生模型。
 
-本仓库包含三份数据清单：
+本仓库包含四份数据清单：
 - **[`index.html`](./index.html)** — 文本大模型（对话/推理/代码）：22 家厂商，71 款模型
 - **[`media.html`](./media.html)** — 音视频大模型（视频/图像/TTS/ASR/音乐）：20 家厂商，91 款模型
 - **[`open-source.html`](./open-source.html)** — 主流开源大模型（开放权重/可私有化部署）：34 家组织，82 款模型
+- **[`jailbreak.html`](./jailbreak.html)** — 越狱模型（无审查衍生模型 / Abliterated / Heretic）：20 款最强 / 最推荐，逐条列出参考开源基座模型
 
 🔗 **在线访问**：https://labanl.github.io/llm-catalog/
 
@@ -54,12 +55,28 @@
 | 特点 | 模型定位与代表能力 |
 | 仓库 | Hugging Face / GitHub 链接 |
 
+### 越狱模型 (jailbreak.html)
+
+| 字段 | 说明 |
+|------|------|
+| 越狱模型 / 作者 | Uncensored / Abliterated / Heretic / Derestricted 社区衍生版本与制作团队（OpenUncensored / dealignai / huihui-ai / coder3101 / ArliAI / HauhauCS / Nous Research / dphn 等） |
+| 参考开源模型（基座） | 改造所基于的开放权重基座模型，附 Hugging Face 链接 |
+| 越狱方式 | Abliteration（权重消融）· Heretic（自动消融）· 无拒绝微调 · 中性对齐 |
+| 参数量 | 总参数 / 激活参数（MoE）或 Dense |
+| 上下文 | 基座原生上下文（含可扩展 / API 限制说明） |
+| 部署门槛 / 获取 | 常见量化（Q4 / FP8 / MXFP4）显存估算，或托管 API 最低价 |
+| 评分（来源） | OpenUncensored Score 或 UGI Leaderboard（两套口径及不同测试日期不可直接横比，暂无分数以「—」表示） |
+| 开源协议 | 继承基座协议（MIT / Apache 2.0 / Kimi / Amazon / Llama 等，附加条款以官方为准） |
+| 特点 / 推荐理由 | 代表成绩、适用场景与取舍 |
+| 来源 | Hugging Face 权重 / 官方博客 / 托管 API 链接 |
+
 ## ✨ 功能特性
 
-- 🔍 实时搜索：按模型名或厂商筛选
+- 🔍 实时搜索：按模型名或厂商筛选（越狱页支持模型 / 作者 / 参考基座 / 方式）
 - 🏷️ 快捷筛选：全部 / 国产 / 海外 / 极致低价 / 旗舰
 - ↕️ 列排序：点击表头按价格、评分、上下文等排序
 - 💡 价格高亮：绿色=低价、橙色=中等、红色=高价
+- 🔓 越狱模型页：20 款无审查衍生模型，支持按单卡可跑 / 旗舰 / 消融 & Heretic / 微调 & 对齐 / 可 API / Apache-MIT 筛选，并列明参考开源基座
 - 📱 响应式布局：移动端可横向滚动
 
 ## 📊 数据来源
@@ -68,10 +85,13 @@
 - 评分数据：[Artificial Analysis](https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index) Intelligence Index **v5.0.2**（2026-11-24 发布、11/28 快照、12/15 复核，全表统一口径，取各模型最高推理强度档 max / xhigh / high；v5 与此前 v4.3.2 分数不可直接比较）
 - 多模态能力：各厂商官方文档
 - 开源模型：各组织官方模型卡与仓库 README（协议与参数以官方为准）
+- 越狱模型：OpenUncensored 榜单（12/15 更新）、UGI Leaderboard（12/12 更新）、DarkGPT 指数、Hugging Face 模型卡与官方仓库（核查截至 2026-12-15）
 
 ## 🗓️ 更新记录
 
 - **2026-12-15**（本轮核查窗口 12/03–12/15）：
+  - **新增越狱模型页面 [`jailbreak.html`](./jailbreak.html)**：收录 20 款最强 / 最推荐的无审查衍生模型（OpenUncensored 综合榜 Top 10 + UGI 高分开源构建 + 社区热度与本地部署推荐），每款列出参考开源基座模型、越狱方式、参数量、上下文、显存 / API、评分来源与协议；四个页面顶部导航互通
+  - 页面样式：四个子页面内容区取消 1560px / 1500px 的 max-width 限制，统一 `width: 100%` 撑满视口并保留左右 24px 间距，修正 media.html 内容宽度与其余三页不一致的问题
   - 文本页（69 → 71 款，22 家不变）：
     - DeepSeek：**V4.1 Flash 更新至 1214 版本**（12/14，`deepseek-flash` 自动指向新模型，API 价格不变，仍为高峰 ¥2 / ¥0.04 / ¥8、空闲半价；NVIDIA + 昇腾 950DT 联合训练；Terminal-Bench 4.1 **61.1**（1017 为 39.2）、Terminal-Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3、THU-ResearchMath 65.7；并行工具调用显著缩短端到端任务耗时，强化 Computer Use（DeepSeek Harness / Codex / Claude Code / OpenCode）；MIT 权重同步上线 HF / ModelScope，HF 参数计数约 763B / 约 510GB；AA v5.0.2 暂未收录 1214，表中评分留空）
     - OpenAI：新增 **GPT-6.3 Astra**（12/11，`gpt-6.3-astra`，1.05M 上下文 / 128K 输出；价格与 GPT-6.2 Astra 持平 **$8 / $0.40 / $40**，单次输入超 272K 为 $16 / $0.80 / $60；新增音频 / 视频直接理解（Responses / Agents API）与 Persistent 模式（可连续运行 24 小时以上）；AA v5.0.2 **64** 全球第 2、Persistent 模式 63；GPT-6.2 Astra 保留；GPT-5 / o3 同日从 API 下线，表中本无收录）
